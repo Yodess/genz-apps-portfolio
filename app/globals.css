@@ -239,6 +239,9 @@
   .article-content img { border-radius: 12px; border: 1px solid var(--border); margin: 1.25rem 0; max-width: 100%; height: auto; }
   .article-content hr { border-color: var(--border); margin: 2rem 0; }
   .article-content table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+  /* Tableaux larges : défilement horizontal interne, jamais de scroll de page. */
+  .article-content .table-scroll { overflow-x: auto; margin: 1.25rem 0; -webkit-overflow-scrolling: touch; }
+  .article-content .table-scroll table { margin: 0; min-width: 680px; font-size: 0.95rem; }
   .article-content th, .article-content td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
   .article-content th { background: var(--card); font-family: var(--font-display); font-size: 0.95rem; }
 }

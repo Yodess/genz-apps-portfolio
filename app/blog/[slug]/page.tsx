@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: ['GenZ Apps'],
       images: [
         {
-          url: '/images/og-default.png',
+          url: '/opengraph-image',
           width: 1200,
           height: 630,
           alt: post.title,
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: post.title,
       description: post.excerpt,
-      images: ['/images/og-default.png'],
+      images: ['/opengraph-image'],
     },
   }
 }
