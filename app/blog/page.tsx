@@ -3,10 +3,10 @@ import { getAllPosts } from '@/lib/blog'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Blog — GenZ Apps',
+  title: 'Blog',
   description: 'Articles sur le développement d\'applications, la digitalisation des commerces en Algérie, et les coulisses de GenZ Apps.',
   openGraph: {
-    title: 'Blog — GenZ Apps',
+    title: 'Blog',
     description: 'Articles sur le développement d\'applications, la digitalisation des commerces en Algérie, et les coulisses de GenZ Apps.',
     type: 'website',
     locale: 'fr_FR',
@@ -23,7 +23,7 @@ export default function BlogPage() {
         <div className="container mx-auto px-4 py-16 md:py-24">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-8 transition-colors"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 5l-7 7 7 7"/>
@@ -47,14 +47,14 @@ export default function BlogPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group flex flex-col gap-3 p-6 rounded-2xl border bg-card hover:border-foreground/30 transition-all"
+                className="group flex flex-col gap-3 p-6 rounded-2xl border bg-card hover:border-primary/50 hover:shadow-md transition-all"
               >
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground"
+                      className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium"
                     >
                       {tag}
                     </span>

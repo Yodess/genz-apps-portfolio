@@ -245,3 +245,41 @@
   .article-content th, .article-content td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
   .article-content th { background: var(--card); font-family: var(--font-display); font-size: 0.95rem; }
 }
+
+/* ===========================================================================
+   Thème clair du blog (/blog) — blanc cassé chaud + orange sombre.
+   Redéfinit les tokens localement : tout ce qui est rendu sous .blog-light
+   (bg-background, text-foreground, bg-card, border, primary…) passe en clair.
+   =========================================================================== */
+.blog-light {
+  color-scheme: light;
+  --background: #faf6f0;
+  --foreground: #1f1a16;
+  --card: #fffdf9;
+  --card-foreground: #1f1a16;
+  --popover: #fffdf9;
+  --popover-foreground: #1f1a16;
+  --primary: #b34700;
+  --primary-foreground: #ffffff;
+  --secondary: #f1e9de;
+  --secondary-foreground: #3a2f27;
+  --muted: #f1e9de;
+  --muted-foreground: #6b5d52;
+  --accent: #b34700;
+  --accent-foreground: #ffffff;
+  --border: #e4d9cb;
+  --input: #e4d9cb;
+  --ring: #b34700;
+  --accent-gold: #9a5b00;
+
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Lisibilité du contenu d'article sur fond clair. */
+.blog-light .article-content code { color: var(--primary); background: #f5eee4; border-color: var(--border); }
+.blog-light .article-content pre { background: #1f1a16; border-color: #2d2622; }
+.blog-light .article-content pre code { color: #f5eee4; background: none; }
+.blog-light .article-content blockquote { background: #fff4ea; border-left-color: var(--primary); color: #4a3d33; }
+.blog-light .article-content th { background: #f3eadf; }
+.blog-light .article-content a:hover { filter: none; color: #8a3600; }
