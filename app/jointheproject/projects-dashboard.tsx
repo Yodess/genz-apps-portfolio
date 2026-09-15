@@ -1,9 +1,22 @@
 import styles from './projects-dashboard.module.css'
 import { ActiveUnits } from './active-units'
 import { CountdownTimer } from './countdown-timer'
+import { GRID_APPS, STATUS_META } from '@/lib/ecosystem'
 
 // Échéance de la quête (modifiable ici) : départ 2026-06-02, +6 mois.
 const QUEST_DEADLINE = '2026-12-02T00:00:00'
+
+// Compteur de la grille calculé depuis ECOSYSTEM (reste juste quand on ajoute une app).
+function unitsMeta(): string {
+  const count = (tone: string) => GRID_APPS.filter((a) => STATUS_META[a.status].tone === tone).length
+  const parts = [
+    `${count('live')} déployées`,
+    `${count('dev')} dev`,
+    `${count('standby')} standby`,
+    `${count('pipeline')} pipeline`,
+  ]
+  return parts.join(' · ')
+}
 
 // Dashboard SaaS Quest — les PROJETS en vedette (cœur de la page).
 // HUD dynamique : MODE SOLO/SQUAD + ligne Maître injectés depuis la guilde.
@@ -44,7 +57,7 @@ export function ProjectsDashboard({
       <div className={styles.gridSection}>
         <div className={styles.sectionHeader}>
           <div className={styles.sectionTitle}>📦 Active Units</div>
-          <div className={styles.sectionMeta}>4 déployées · 1 dev · 1 standby · 1 pipeline</div>
+          <div className={styles.sectionMeta}>{unitsMeta()}</div>
         </div>
         <ActiveUnits />
       </div>
