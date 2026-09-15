@@ -15,6 +15,7 @@ import { WHATSAPP_URL } from '@/lib/contact'
 const projectTypes = [
   { value: 'webapp', label: 'Application web sur mesure' },
   { value: 'pwa', label: 'PWA (Progressive Web App)' },
+  { value: 'ia', label: 'Agent IA / automatisation' },
   { value: 'consulting', label: 'Consulting technique' },
   { value: 'other', label: 'Autre' },
 ]

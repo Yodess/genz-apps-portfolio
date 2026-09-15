@@ -11,15 +11,15 @@ const jsonLd = {
   '@type': 'ProfessionalService',
   name: 'GenZ Apps',
   url: 'https://www.genz-apps.com',
-  description: 'Développeur full-stack spécialisé en applications web et PWA sur mesure pour les entreprises et commerces.',
+  description: 'Développeur full-stack spécialisé en applications web, PWA et agents IA sur mesure pour les entreprises, commerces et agences.',
   areaServed: {
     '@type': 'Country',
     name: 'Algeria',
   },
-  knowsAbout: ['Next.js', 'React', 'PWA', 'TypeScript', 'PostgreSQL', 'Applications métier'],
+  knowsAbout: ['Next.js', 'React', 'PWA', 'TypeScript', 'PostgreSQL', 'Applications métier', 'Agents IA', 'Ollama', 'Automatisation'],
   offers: {
     '@type': 'Offer',
-    description: 'Développement d\'applications web et PWA sur mesure',
+    description: 'Développement d\'applications web, PWA et agents IA sur mesure',
     areaServed: 'Algeria',
   },
 }

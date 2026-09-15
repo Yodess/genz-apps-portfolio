@@ -20,6 +20,7 @@ const STATUS_META: Record<RequestStatus, { label: string; className: string }> =
 const PROJECT_LABELS: Record<string, string> = {
   webapp: 'Application web sur mesure',
   pwa: 'PWA',
+  ia: 'Agent IA / automatisation',
   consulting: 'Consulting technique',
   other: 'Autre',
 }

@@ -1,15 +1,22 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'GenZ Apps — Applications Web & PWA sur mesure'
+export const alt = 'GenZ Apps — Applications Web, PWA & Agents IA sur mesure'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
+
+// Couleurs alignées sur la palette SaaS Quest (app/globals.css).
+const BG = '#0f0f13'
+const CARD = '#1a1a24'
+const PRIMARY = '#ff6a00'
+const ACCENT = '#00d4aa'
+const MUTED = '#8a8a9a'
 
 export default async function Image() {
   return new ImageResponse(
     (
       <div
         style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)',
+          background: `radial-gradient(circle at 15% 10%, rgba(124,58,237,0.25), transparent 45%), radial-gradient(circle at 85% 90%, rgba(0,212,170,0.18), transparent 45%), ${BG}`,
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -18,48 +25,72 @@ export default async function Image() {
           justifyContent: 'center',
           fontFamily: 'sans-serif',
           padding: '60px',
+          color: 'white',
         }}
       >
-        {/* Logo K */}
+        {/* Badge */}
         <div
           style={{
-            width: 96,
-            height: 96,
-            borderRadius: 22,
-            background: '#6C3FE8',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: 32,
+            gap: 12,
+            padding: '10px 22px',
+            borderRadius: 999,
+            background: CARD,
+            border: '1px solid #2a2a3a',
+            color: MUTED,
+            fontSize: 22,
+            marginBottom: 36,
           }}
         >
-          <span style={{ color: 'white', fontSize: 54, fontWeight: 700 }}>K</span>
+          <div style={{ width: 12, height: 12, borderRadius: 999, background: ACCENT }} />
+          Développeur Full-Stack · Algérie
         </div>
 
         {/* Title */}
         <div
           style={{
-            color: 'white',
-            fontSize: 52,
-            fontWeight: 700,
-            textAlign: 'center',
-            lineHeight: 1.2,
-            marginBottom: 16,
+            display: 'flex',
+            fontSize: 72,
+            fontWeight: 800,
+            letterSpacing: -1,
+            marginBottom: 18,
           }}
         >
-          GenZ Apps
+          <span>GenZ</span>
+          <span style={{ color: PRIMARY, marginLeft: 18 }}>Apps</span>
         </div>
 
         {/* Subtitle */}
         <div
           style={{
-            color: '#a5b4fc',
-            fontSize: 26,
+            color: '#e6e6ea',
+            fontSize: 32,
             textAlign: 'center',
-            maxWidth: 700,
+            maxWidth: 860,
+            lineHeight: 1.3,
           }}
         >
-          Applications Web & PWA sur mesure
+          Applications web, PWA & agents IA livrés en production
+        </div>
+
+        {/* Projets */}
+        <div style={{ display: 'flex', gap: 14, marginTop: 44 }}>
+          {['RJ360', 'ArtisanaDZ', 'Kodiane', 'Makine'].map((p) => (
+            <div
+              key={p}
+              style={{
+                padding: '8px 18px',
+                borderRadius: 10,
+                background: CARD,
+                border: '1px solid #2a2a3a',
+                color: '#e6e6ea',
+                fontSize: 22,
+              }}
+            >
+              {p}
+            </div>
+          ))}
         </div>
 
         {/* URL */}
@@ -67,8 +98,8 @@ export default async function Image() {
           style={{
             position: 'absolute',
             bottom: 40,
-            color: '#64748b',
-            fontSize: 18,
+            color: MUTED,
+            fontSize: 22,
           }}
         >
           www.genz-apps.com

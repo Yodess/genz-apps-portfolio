@@ -1,27 +1,36 @@
 'use client'
 
-import { Github, Linkedin, Mail } from 'lucide-react'
+import { Github, MessageCircle, Send } from 'lucide-react'
 import Image from 'next/image'
 import { Separator } from '@/components/ui/separator'
+import { WHATSAPP_URL } from '@/lib/contact'
 
 const quickLinks = [
   { label: 'Projets', href: '#projets' },
   { label: 'Services', href: '#services' },
   { label: 'Processus', href: '#processus' },
   { label: 'Devis', href: '#devis' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Rejoindre le projet', href: '/jointheproject' },
 ]
 
 const socialLinks = [
-  { icon: Github, href: 'https://github.com', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:contact@exemple.com', label: 'Email' },
+  { icon: Github, href: 'https://github.com/Yodess', label: 'GitHub' },
+  { icon: MessageCircle, href: WHATSAPP_URL, label: 'WhatsApp' },
+  { icon: Send, href: 'https://t.me/Genz_apps', label: 'Telegram' },
 ]
 
 export function Footer() {
-  const scrollToSection = (href: string) => {
+  const goTo = (href: string) => {
     if (href.startsWith('#')) {
-      document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+      if (window.location.pathname === '/') {
+        document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+      } else {
+        window.location.href = `/${href}`
+      }
+      return
     }
+    window.location.href = href
   }
 
   return (
@@ -40,9 +49,10 @@ export function Footer() {
               />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
-              Developpeur full-stack specialise dans la creation d&apos;applications web 
-              modernes et performantes. PWA, applications metier, solutions sur mesure.
+              Développeur full-stack spécialisé dans la création d&apos;applications web
+              modernes et performantes. PWA, applications métier, agents IA, solutions sur mesure.
             </p>
+            <p className="text-muted-foreground text-sm mt-3">Tipaza, Algérie</p>
           </div>
 
           {/* Quick links */}
@@ -52,7 +62,7 @@ export function Footer() {
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <button
-                    onClick={() => scrollToSection(link.href)}
+                    onClick={() => goTo(link.href)}
                     className="text-sm text-muted-foreground hover:text-primary transition-colors"
                   >
                     {link.label}
@@ -64,7 +74,7 @@ export function Footer() {
 
           {/* Social */}
           <div>
-            <h3 className="font-semibold mb-4">Reseaux</h3>
+            <h3 className="font-semibold mb-4">Réseaux</h3>
             <div className="flex gap-3">
               {socialLinks.map((social) => (
                 <a
@@ -74,6 +84,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary/80 transition-colors"
                   aria-label={social.label}
+                  title={social.label}
                 >
                   <social.icon className="w-5 h-5" />
                 </a>
@@ -85,15 +96,8 @@ export function Footer() {
         <Separator className="my-8" />
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Genz Apps. Tous droits reserves.</p>
-          <div className="flex gap-6">
-            <button className="hover:text-primary transition-colors">
-              Mentions legales
-            </button>
-            <button className="hover:text-primary transition-colors">
-              Politique de confidentialite
-            </button>
-          </div>
+          <p>&copy; {new Date().getFullYear()} Genz Apps. Tous droits réservés.</p>
+          <p>Conçu et développé en Algérie</p>
         </div>
       </div>
     </footer>

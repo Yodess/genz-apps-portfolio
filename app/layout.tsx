@@ -14,37 +14,30 @@ const SITE_URL = 'https://www.genz-apps.com'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'GenZ Apps | Applications Web & PWA sur mesure en Algérie',
+    default: 'GenZ Apps | Applications Web, PWA & Agents IA sur mesure en Algérie',
     template: '%s — GenZ Apps',
   },
-  description: 'GenZ Apps — Développeur full-stack spécialisé en PWA et applications métier sur mesure. Solutions digitales modernes, rapides et installables qui résolvent de vrais problèmes business.',
+  description: 'GenZ Apps — Développeur full-stack spécialisé en PWA, applications métier sur mesure et agents IA auto-hébergés. Des apps livrées en production qui résolvent de vrais problèmes business.',
   keywords: [
     'GenZ Apps', 'développeur web Algérie', 'application sur mesure', 'PWA', 'développeur full-stack',
-    'Next.js', 'React', 'TypeScript', 'application mobile Algérie', 'développeur freelance Algérie',
+    'agent IA', 'automatisation IA', 'Ollama', 'Next.js', 'React', 'TypeScript',
+    'application mobile Algérie', 'développeur freelance Algérie',
   ],
   authors: [{ name: 'GenZ Apps', url: SITE_URL }],
   creator: 'GenZ Apps',
   openGraph: {
-    title: 'GenZ Apps | Applications Web & PWA sur mesure en Algérie',
-    description: 'Développeur full-stack spécialisé en applications métier sur mesure. Des apps livrées en production, pas des maquettes.',
+    title: 'GenZ Apps | Applications Web, PWA & Agents IA sur mesure en Algérie',
+    description: 'Développeur full-stack spécialisé en applications métier et agents IA. Des apps livrées en production, pas des maquettes.',
     url: SITE_URL,
     siteName: 'GenZ Apps',
     type: 'website',
     locale: 'fr_FR',
-    images: [
-      {
-        url: '/images/og-default.png',
-        width: 1200,
-        height: 630,
-        alt: 'GenZ Apps — Applications Web & PWA sur mesure',
-      },
-    ],
+    // L'image OG est générée par app/opengraph-image.tsx (convention de fichier Next).
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'GenZ Apps | Applications Web & PWA sur mesure en Algérie',
-    description: 'Développeur full-stack spécialisé en applications métier sur mesure.',
-    images: ['/images/og-default.png'],
+    title: 'GenZ Apps | Applications Web, PWA & Agents IA sur mesure en Algérie',
+    description: 'Développeur full-stack spécialisé en applications métier et agents IA.',
   },
   alternates: {
     canonical: SITE_URL,
@@ -62,7 +55,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0f172a',
+  themeColor: '#0f0f13',
   width: 'device-width',
   initialScale: 1,
 }

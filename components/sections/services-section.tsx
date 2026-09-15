@@ -1,22 +1,27 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Code2, Smartphone, Settings } from 'lucide-react'
+import { Code2, Smartphone, Settings, Bot } from 'lucide-react'
 
 const services = [
   {
     icon: Code2,
-    title: 'Developpement d\'applications web sur mesure',
-    description: 'De l\'idee au deploiement, je cree des applications web performantes adaptees a vos besoins specifiques. Technologies modernes, code maintenable, documentation complete.',
+    title: "Applications web sur mesure",
+    description: "De l'idée au déploiement, je crée des applications web performantes adaptées à vos besoins : gestion, ventes, production, suivi client. Code maintenable, documentation complète.",
+  },
+  {
+    icon: Bot,
+    title: 'Agents IA & automatisation',
+    description: "Des agents IA branchés sur vos données pour diagnostiquer, rédiger, contrôler ou relancer. Auto-hébergés si besoin (Ollama), sans facture d'API qui explose.",
   },
   {
     icon: Smartphone,
-    title: 'PWA - Progressive Web Apps',
-    description: 'Transformez votre application web en app installable sur mobile et desktop. Fonctionnement hors ligne, notifications push, experience native sans passer par les stores.',
+    title: 'PWA · Progressive Web Apps',
+    description: "Transformez votre application web en app installable sur mobile et desktop. Fonctionnement hors ligne, notifications push, expérience native sans passer par les stores.",
   },
   {
     icon: Settings,
     title: 'Consulting technique & architecture',
-    description: 'Audit de votre code existant, recommandations d\'architecture, choix technologiques, accompagnement de vos equipes de developpement.',
+    description: "Audit de votre code existant, recommandations d'architecture, choix technologiques, mise en place de l'hébergement (VPS, Docker, Traefik) et accompagnement de vos équipes.",
   },
 ]
 
@@ -30,14 +35,14 @@ export function ServicesSection() {
             Comment je peux vous aider
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Des solutions adaptees a chaque etape de votre projet digital
+            Des solutions adaptées à chaque étape de votre projet digital
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           {services.map((service, index) => (
-            <Card 
-              key={index} 
+            <Card
+              key={index}
               className="group transition-all duration-300 hover:shadow-lg hover:border-primary/50"
             >
               <CardHeader>

@@ -4,15 +4,17 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, ExternalLink, Check } from 'lucide-react'
 import { BrowserMockup } from '@/components/showcase/BrowserMockup'
-import { ArtisanaScene, KodianeScene, MakineScene } from '@/components/showcase/mockup-scenes'
+import { ArtisanaScene, KodianeScene, MakineScene, RJ360Scene } from '@/components/showcase/mockup-scenes'
 import { useScrollReveal } from '@/components/showcase/useScrollReveal'
 
-type Scene = 'artisanadz' | 'kodiane' | 'makine'
+type Scene = 'artisanadz' | 'kodiane' | 'makine' | 'rj360'
 
 interface Project {
   title: string
   tagline: string
   status: 'live' | 'development'
+  /** Contexte : produit GenZ Apps ou réalisation pour un client. */
+  kind: 'produit' | 'client'
   url: string
   accent: string
   scene: Scene
@@ -21,13 +23,35 @@ interface Project {
   solution: string
   results: string[]
   technologies: string[]
+  ctaLabel?: string
 }
 
 const projects: Project[] = [
   {
+    title: 'RJ360 Diagnostics',
+    tagline: 'Plateforme IA de diagnostic media buying',
+    status: 'live',
+    kind: 'client',
+    url: 'rj360.srv1548620.hstgr.cloud',
+    accent: '#3D6BE5',
+    scene: 'rj360',
+    description: "Outil métier conçu pour l'agence RJ360 : le prospect remplit un formulaire de diagnostic, deux agents IA produisent un diagnostic puis une contre-analyse, et le media buyer relit, affine et valide avant de construire la stratégie.",
+    problem: "Chaque diagnostic client mobilisait des heures de travail humain avant le premier rendez-vous, sans centralisation des données, des rapports ni du suivi commercial.",
+    solution: "Un pipeline à deux agents IA (diagnostic, puis critique adversariale) avec économie unitaire calculée en code (marge, taux de livraison, CPA max admissible), un espace de travail par client avec un chat qui édite le rapport, un planner et un suivi des tâches.",
+    results: [
+      'IA 100 % auto-hébergée : 0 DA de frais d\'API (Ollama, GPU via tunnel SSH)',
+      'Formulaire de diagnostic adaptatif au niveau du client',
+      'Comptes & rôles, relance WhatsApp en un clic, export PDF brandé',
+      'Mémoire des diagnostics validés réinjectée dans les prochains',
+    ],
+    technologies: ['Next.js 14', 'PostgreSQL', 'Ollama · Qwen 2.5', 'Agents IA', 'Docker + Traefik', 'VPS'],
+    ctaLabel: 'Voir la plateforme',
+  },
+  {
     title: 'ArtisanaDZ',
     tagline: 'Réseau social + marketplace pour artisans',
     status: 'live',
+    kind: 'produit',
     url: 'artisanadz.com',
     accent: '#C4501A',
     scene: 'artisanadz',
@@ -46,6 +70,7 @@ const projects: Project[] = [
     title: 'Kodiane',
     tagline: "PWA de gestion d'achats & comparaison de prix",
     status: 'live',
+    kind: 'produit',
     url: 'kodiane-app-5enx.vercel.app',
     accent: '#1D9E75',
     scene: 'kodiane',
@@ -64,6 +89,7 @@ const projects: Project[] = [
     title: 'Makine',
     tagline: 'Gestion production & ventes artisan',
     status: 'live',
+    kind: 'produit',
     url: 'makine-app.vercel.app',
     accent: '#7F77DD',
     scene: 'makine',
@@ -83,6 +109,7 @@ const projects: Project[] = [
 function getScene(scene: Scene) {
   if (scene === 'artisanadz') return <ArtisanaScene />
   if (scene === 'kodiane') return <KodianeScene />
+  if (scene === 'rj360') return <RJ360Scene />
   return <MakineScene />
 }
 
@@ -113,6 +140,9 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           >
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: project.accent }} />
             {project.status === 'live' ? 'En production' : 'En développement'}
+          </span>
+          <span className="text-xs text-muted-foreground border border-border rounded-full px-2.5 py-1">
+            {project.kind === 'client' ? 'Réalisation client' : 'Produit GenZ Apps'}
           </span>
         </div>
 
@@ -152,7 +182,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
         <Button asChild size="lg">
           <a href={`https://${project.url}`} target="_blank" rel="noopener noreferrer">
             <ExternalLink className="w-4 h-4 mr-2" />
-            Voir le site
+            {project.ctaLabel ?? 'Voir le site'}
           </a>
         </Button>
       </div>
@@ -162,7 +192,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 
 export function ProjectsSection() {
   return (
-    <section id="projets" className="py-24 bg-secondary/30">
+    <section id="projets" className="py-24 bg-secondary/30 overflow-x-clip">
       <div className="container mx-auto px-4">
         <div className="text-center mb-20">
           <Badge variant="secondary" className="mb-4">Réalisations</Badge>
@@ -170,7 +200,7 @@ export function ProjectsSection() {
             Des applications livrées, pas des maquettes
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Chaque projet ci-dessous est en production. Découvrez ce qu&apos;on peut construire pour votre activité.
+            Chaque projet ci-dessous est en production : produits GenZ Apps et plateformes conçues pour des clients. Découvrez ce qu&apos;on peut construire pour votre activité.
           </p>
         </div>
 

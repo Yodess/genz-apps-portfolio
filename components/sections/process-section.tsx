@@ -5,26 +5,26 @@ const steps = [
   {
     icon: PhoneCall,
     number: '01',
-    title: 'Appel decouverte',
-    description: 'On discute de votre projet, vos objectifs, vos contraintes (30 min - gratuit)',
+    title: 'Appel découverte',
+    description: 'On discute de votre projet, vos objectifs, vos contraintes (30 min, gratuit)',
   },
   {
     icon: FileText,
     number: '02',
-    title: 'Devis detaille',
-    description: 'Je vous envoie un devis precis avec planning et livrables (sous 48h)',
+    title: 'Devis détaillé',
+    description: 'Je vous envoie un devis précis avec planning et livrables (sous 48h)',
   },
   {
     icon: Code,
     number: '03',
-    title: 'Developpement iteratif',
-    description: 'Sprints de 2 semaines avec demos regulieres et ajustements',
+    title: 'Développement itératif',
+    description: 'Sprints de 2 semaines avec démos régulières et ajustements',
   },
   {
     icon: Rocket,
     number: '04',
     title: 'Livraison & formation',
-    description: 'Deploiement en production, formation a l\'utilisation, documentation complete',
+    description: "Déploiement en production, formation à l'utilisation, documentation complète",
   },
 ]
 
@@ -38,7 +38,7 @@ export function ProcessSection() {
             Comment on travaille ensemble
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Une methodologie claire et transparente pour mener votre projet a bien
+            Une méthodologie claire et transparente pour mener votre projet à bien
           </p>
         </div>
 
