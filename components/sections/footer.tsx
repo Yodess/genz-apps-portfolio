@@ -5,6 +5,9 @@ import Image from 'next/image'
 import { Separator } from '@/components/ui/separator'
 import { WHATSAPP_URL } from '@/lib/contact'
 
+// Le portfolio vit sur /services depuis que l'accueil est la landing Genz-brain.
+const SERVICES_PATH = '/services'
+
 const quickLinks = [
   { label: 'Projets', href: '#projets' },
   { label: 'Services', href: '#services' },
@@ -23,14 +26,14 @@ const socialLinks = [
 export function Footer() {
   const goTo = (href: string) => {
     if (href.startsWith('#')) {
-      if (window.location.pathname === '/') {
+      if (window.location.pathname === SERVICES_PATH) {
         document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' })
       } else {
-        window.location.href = `/${href}`
+        window.location.assign(`${SERVICES_PATH}${href}`)
       }
       return
     }
-    window.location.href = href
+    window.location.assign(href)
   }
 
   return (

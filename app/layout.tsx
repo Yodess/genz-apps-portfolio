@@ -4,10 +4,12 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 // Fonts SaaS Quest chargées GLOBALEMENT (réutilisées par toute la app + /jointheproject).
-const orbitron = Orbitron({ subsets: ['latin'], weight: ['500', '700', '900'], variable: '--font-orbitron', display: 'swap' })
-const rajdhani = Rajdhani({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-rajdhani', display: 'swap' })
-const amiri = Amiri({ subsets: ['arabic'], weight: ['400', '700'], variable: '--font-amiri', display: 'swap' })
-const firaCode = Fira_Code({ subsets: ['latin'], variable: '--font-fira-code', display: 'swap' })
+// preload: false : elles restent chargées là où elles servent (blog, /services, /jointheproject), sans être
+// préchargées sur la landing Genz-brain, qui a ses propres polices (components/landing/landing-fonts.ts).
+const orbitron = Orbitron({ subsets: ['latin'], weight: ['500', '700', '900'], variable: '--font-orbitron', display: 'swap', preload: false })
+const rajdhani = Rajdhani({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-rajdhani', display: 'swap', preload: false })
+const amiri = Amiri({ subsets: ['arabic'], weight: ['400', '700'], variable: '--font-amiri', display: 'swap', preload: false })
+const firaCode = Fira_Code({ subsets: ['latin'], variable: '--font-fira-code', display: 'swap', preload: false })
 
 const SITE_URL = 'https://www.genz-apps.com'
 
@@ -18,10 +20,11 @@ export const metadata: Metadata = {
     template: '%s — GenZ Apps',
   },
   description: 'GenZ Apps — Développeur full-stack spécialisé en PWA, applications métier sur mesure et agents IA auto-hébergés. Des apps livrées en production qui résolvent de vrais problèmes business.',
+  // Mots-clés orientés Genz-brain (le produit de l'accueil) ; le portfolio vit sur /services.
   keywords: [
-    'GenZ Apps', 'développeur web Algérie', 'application sur mesure', 'PWA', 'développeur full-stack',
-    'agent IA', 'automatisation IA', 'Ollama', 'Next.js', 'React', 'TypeScript',
-    'application mobile Algérie', 'développeur freelance Algérie',
+    'Genz-brain', 'second cerveau', 'second brain', 'prise de notes IA', 'notes YouTube', 'transcription vidéo',
+    'agents IA', "cerveau d'entreprise", 'un cerveau par client', 'Markdown', 'Obsidian', 'Algérie',
+    'GenZ Apps',
   ],
   authors: [{ name: 'GenZ Apps', url: SITE_URL }],
   creator: 'GenZ Apps',

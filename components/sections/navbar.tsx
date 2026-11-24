@@ -6,6 +6,9 @@ import { Menu, X } from 'lucide-react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
+// Le portfolio vit sur /services depuis que l'accueil est la landing Genz-brain.
+const SERVICES_PATH = '/services'
+
 const navLinks = [
   { label: 'Projets', href: '#projets' },
   { label: 'Services', href: '#services' },
@@ -30,17 +33,17 @@ export function Navbar() {
   const scrollToSection = (href: string) => {
     setIsMobileMenuOpen(false)
     if (href.startsWith('#')) {
-      // Ancre de section : scroll si on est sur la home, sinon on renvoie vers /#ancre
-      // (les sections Projets/Services/Processus n'existent que sur la home).
-      if (window.location.pathname === '/') {
+      // Ancre de section : scroll si on est sur /services, sinon on renvoie vers /services#ancre
+      // (les sections Projets/Services/Processus/Devis n'existent que sur /services).
+      if (window.location.pathname === SERVICES_PATH) {
         document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' })
       } else {
-        window.location.href = `/${href}`
+        window.location.assign(`${SERVICES_PATH}${href}`)
       }
       return
     }
     // Chemin absolu (/blog, /jointheproject)
-    window.location.href = href
+    window.location.assign(href)
   }
 
   return (
@@ -57,8 +60,8 @@ export function Navbar() {
           {/* Logo */}
           <button
             onClick={() => {
-              if (window.location.pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
-              else window.location.href = '/'
+              if (window.location.pathname === SERVICES_PATH) window.scrollTo({ top: 0, behavior: 'smooth' })
+              else window.location.assign(SERVICES_PATH)
             }}
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >

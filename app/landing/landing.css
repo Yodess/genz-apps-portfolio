@@ -1,0 +1,2039 @@
+/* ===========================================================================
+   Landing Genz-brain (page d'accueil) — thème scopé à [data-theme='brain'].
+   Rien ici ne touche le blog ni /services : jetons et classes préfixés lp-.
+   Styles non « layered » : ils passent devant @layer base de globals.css
+   (titres Orbitron, fond du body), sans !important.
+   =========================================================================== */
+
+[data-theme='brain'] {
+  --lp-bg: #070b12;
+  --lp-bg-raised: #0c1424;
+  --lp-text: #e6eef8;
+  --lp-muted: #a9b8cc;
+  --lp-accent: #22d3ee;
+  --lp-accent-hover: #67e8f9;
+  --lp-accent-ink: #03141a;
+  --lp-halo: #a78bfa;
+  --lp-line: rgba(230, 238, 248, 0.12);
+  --lp-glass: rgba(9, 14, 24, 0.58);
+  --lp-font-display: var(--font-bricolage), 'Segoe UI', system-ui, sans-serif;
+  --lp-font-body: var(--font-source-sans), 'Segoe UI', system-ui, sans-serif;
+  --lp-gutter: 16px;
+  --lp-max: 1200px;
+  --lp-nav-h: 76px;
+
+  color-scheme: dark;
+  position: relative;
+  min-height: 100vh;
+  background: var(--lp-bg);
+  color: var(--lp-text);
+  font-family: var(--lp-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  /* clip (et non hidden) : coupe le débord horizontal sans casser position: sticky. */
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  [data-theme='brain'] {
+    --lp-gutter: 32px;
+  }
+}
+
+/* Fond du body aligné sur la landing (rebond du défilement, barre d'adresse) et défilement doux.
+   Classe posée sur <html> au montage (DocumentLang) : pas de sélecteur :has() à réévaluer sur tout le document. */
+html.lp-html,
+html.lp-html body {
+  background: #070b12;
+}
+
+html.lp-html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lp-html {
+    scroll-behavior: auto;
+  }
+}
+
+[data-theme='brain'] h1,
+[data-theme='brain'] h2,
+[data-theme='brain'] h3 {
+  font-family: var(--lp-font-display);
+  letter-spacing: -0.02em;
+}
+
+[data-theme='brain'] :focus-visible {
+  outline: 2px solid var(--lp-accent);
+  outline-offset: 3px;
+}
+
+/* Cible du lien d'évitement : reçoit le focus sans afficher de cadre autour de toute la page. */
+[data-theme='brain'] main[tabindex='-1']:focus {
+  outline: none;
+}
+
+[data-theme='brain'] section[id],
+[data-theme='brain'] main[id] {
+  scroll-margin-top: calc(var(--lp-nav-h) + 8px);
+}
+
+.lp-container {
+  width: 100%;
+  max-width: calc(var(--lp-max) + 2 * var(--lp-gutter));
+  margin-inline: auto;
+  padding-inline: var(--lp-gutter);
+}
+
+/* Lien d'évitement : invisible tant qu'il n'a pas le focus clavier. */
+.lp-skip {
+  position: absolute;
+  inset-inline-start: var(--lp-gutter);
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--lp-accent);
+  color: var(--lp-accent-ink);
+  font-weight: 700;
+}
+
+.lp-skip:focus {
+  top: 12px;
+}
+
+/* ---------------------------------------------------------------------------
+   Boutons
+   --------------------------------------------------------------------------- */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--lp-font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.lp-btn--primary {
+  background: var(--lp-accent);
+  color: var(--lp-accent-ink);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.45), 0 10px 34px -10px rgba(34, 211, 238, 0.7);
+}
+
+.lp-btn--primary:hover {
+  background: var(--lp-accent-hover);
+  transform: translateY(-1px);
+}
+
+.lp-btn--ghost {
+  border: 1px solid rgba(230, 238, 248, 0.24);
+  background: rgba(12, 20, 34, 0.6);
+  color: var(--lp-text);
+}
+
+.lp-btn--ghost:hover {
+  border-color: var(--lp-accent);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.lp-btn--sm {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 0.98rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Navigation en verre
+   --------------------------------------------------------------------------- */
+.lp-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  padding-top: 12px;
+}
+
+.lp-nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding-block: 0;
+  padding-inline: 18px 7px;
+  border: 1px solid var(--lp-line);
+  border-radius: 999px;
+  background: var(--lp-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 10px 40px -20px rgba(0, 0, 0, 0.8);
+}
+
+.lp-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--lp-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--lp-text);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.lp-nav__mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #a5f3fc, var(--lp-accent) 45%, var(--lp-halo));
+  box-shadow: 0 0 14px 2px rgba(34, 211, 238, 0.55);
+}
+
+.lp-nav__links {
+  display: none;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-nav__link {
+  color: var(--lp-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.lp-nav__link:hover {
+  color: var(--lp-text);
+}
+
+.lp-nav__cta {
+  display: none;
+}
+
+.lp-nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--lp-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--lp-text);
+  cursor: pointer;
+}
+
+.lp-nav__menu {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--lp-line);
+  border-radius: 22px;
+  background: rgba(9, 14, 24, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.lp-nav__menu[hidden] {
+  display: none;
+}
+
+.lp-nav__menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-nav__menu .lp-nav__link {
+  display: block;
+  padding: 14px 16px;
+  font-size: 1.1rem;
+  color: var(--lp-text);
+}
+
+.lp-nav__menu .lp-btn {
+  width: 100%;
+  margin-top: 6px;
+}
+
+@media (min-width: 900px) {
+  .lp-nav__links {
+    display: flex;
+  }
+
+  .lp-nav__cta {
+    display: inline-flex;
+  }
+
+  .lp-nav__toggle,
+  .lp-nav__menu {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scène 3D : collée en fond pendant le hero et le manifeste, puis s'en va.
+   --------------------------------------------------------------------------- */
+.lp-stage {
+  position: relative;
+}
+
+.lp-stage__canvas {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  pointer-events: none;
+}
+
+.lp-stage > section {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-brain {
+  position: absolute;
+  inset: 0;
+}
+
+.lp-brain__canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.lp-brain[data-ready='true'] .lp-brain__canvas {
+  opacity: 1;
+}
+
+/* Repli statique (chargement, ou WebGL indisponible) : dégradé radial + halo. */
+.lp-brain-fallback {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1s ease;
+}
+
+.lp-brain[data-ready='true'] .lp-brain-fallback {
+  opacity: 0;
+}
+
+.lp-brain-fallback__core {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(86vw, 560px);
+  aspect-ratio: 1.25;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  /* Dégradés déjà « flous » (arrêts doux) : aucun filter, aucune ombre à flouter au premier rendu. */
+  background:
+    radial-gradient(closest-side at 40% 45%, rgba(34, 211, 238, 0.36), rgba(34, 211, 238, 0.12) 45%, transparent 75%),
+    radial-gradient(closest-side at 62% 55%, rgba(167, 139, 250, 0.3), rgba(167, 139, 250, 0.1) 50%, transparent 78%),
+    radial-gradient(closest-side, rgba(167, 139, 250, 0.1), transparent 100%);
+}
+
+/* Téléphone et tablette : le repli occupe la bande du cerveau, au-dessus du texte. */
+@media (max-width: 1023px) {
+  .lp-brain-fallback__core {
+    top: calc(var(--lp-nav-h) + 19vh);
+    width: min(84vw, 44vh);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-brain-fallback__core {
+    left: 77%;
+    top: 42%;
+    width: min(40vw, 70vh);
+  }
+
+  [dir='rtl'] .lp-brain-fallback__core {
+    left: 23%;
+  }
+}
+
+/* Mouvement réduit : une seule image, posée dans le hero, sans suivre le défilement. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-stage__canvas {
+    position: absolute;
+    inset: 0 0 auto 0;
+    margin-bottom: 0;
+  }
+
+  .lp-brain__canvas,
+  .lp-brain-fallback {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero
+   --------------------------------------------------------------------------- */
+.lp-hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--lp-nav-h) + 40px);
+  padding-bottom: 64px;
+}
+
+.lp-hero__copy {
+  max-width: 40rem;
+}
+
+.lp-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.07);
+  color: var(--lp-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.lp-hero__eyebrow-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--lp-accent);
+  box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.7);
+}
+
+.lp-hero__title {
+  margin: 22px 0 0;
+  font-size: clamp(2.5rem, 1rem + 4.6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.lp-hero__title-lead,
+.lp-hero__title-accent {
+  display: block;
+}
+
+.lp-hero__title-accent {
+  background: linear-gradient(95deg, var(--lp-accent) 10%, var(--lp-halo) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .lp-hero__title-accent,
+  .lp-manifesto__line--accent {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+.lp-hero__subtitle {
+  max-width: 36rem;
+  margin: 24px 0 0;
+  color: var(--lp-muted);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3rem);
+  line-height: 1.55;
+}
+
+.lp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.lp-hero__reassurance {
+  margin: 20px 0 0;
+  color: var(--lp-muted);
+  font-size: 1rem;
+}
+
+.lp-hero__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-hero__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lp-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.lp-hero__check-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--lp-accent);
+}
+
+/* Téléphone et tablette : le cerveau occupe une bande de ≈ 38 vh sous la navigation,
+   à pleine opacité ; le texte suit. L'ombre garde le texte lisible quand il passe sur les points. */
+@media (max-width: 1023px) {
+  .lp-hero {
+    align-items: flex-start;
+    padding-top: calc(var(--lp-nav-h) + 38vh);
+  }
+
+  .lp-hero__title,
+  .lp-hero__subtitle,
+  .lp-hero__reassurance {
+    text-shadow: 0 1px 6px rgba(7, 11, 18, 0.9);
+  }
+}
+
+@media (max-width: 479px) {
+  .lp-hero__actions .lp-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Le texte tient la moitié gauche ; le cerveau occupe la moitié droite. */
+  .lp-hero__copy {
+    max-width: 56%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Manifeste (bande problème)
+   --------------------------------------------------------------------------- */
+.lp-manifesto {
+  isolation: isolate;
+  padding: clamp(112px, 20vh, 220px) 0;
+}
+
+.lp-manifesto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 38% at 50% 45%, rgba(167, 139, 250, 0.13), transparent 72%),
+    radial-gradient(35% 30% at 30% 60%, rgba(34, 211, 238, 0.07), transparent 70%);
+}
+
+.lp-manifesto__title {
+  margin: 0;
+  font-size: clamp(2.5rem, 1rem + 6.2vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.lp-manifesto__line {
+  display: block;
+}
+
+.lp-manifesto__line + .lp-manifesto__line {
+  margin-top: 0.18em;
+}
+
+.lp-manifesto__line--accent {
+  background: linear-gradient(95deg, var(--lp-accent) 0%, var(--lp-halo) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-manifesto__text {
+  max-width: 40rem;
+  margin: 48px 0 0;
+  color: var(--lp-muted);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.6;
+  text-shadow: 0 2px 16px rgba(7, 11, 18, 0.85);
+}
+
+/* Apparition au défilement : masqué seulement une fois le JS prêt (sans JS, tout reste visible). */
+[data-reveal='ready'] .lp-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-reveal='ready'] .lp-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal='ready'] .lp-reveal--delay-1 {
+  transition-delay: 0.14s;
+}
+
+[data-reveal='ready'] .lp-reveal--delay-2 {
+  transition-delay: 0.28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal='ready'] .lp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===========================================================================
+   Lot 2 — sections 3 à 6
+   =========================================================================== */
+
+[data-reveal='ready'] .lp-reveal--delay-3 {
+  transition-delay: 0.42s;
+}
+
+.lp-section {
+  position: relative;
+  padding: clamp(96px, 14vh, 160px) 0;
+}
+
+.lp-section + .lp-section {
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp-section__head {
+  max-width: 46rem;
+}
+
+.lp-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--lp-accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lp-h2 {
+  margin: 16px 0 0;
+  font-size: clamp(2rem, 1rem + 3.2vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.lp-h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lp-lead {
+  max-width: 40rem;
+  margin: 20px 0 0;
+  color: var(--lp-muted);
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.lp-capitalize::first-letter {
+  text-transform: uppercase;
+}
+
+/* --- Badge de statut ------------------------------------------------------ */
+.lp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--lp-font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.lp-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 8px 1px currentColor;
+}
+
+.lp-badge--available {
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.1);
+  color: #67e8f9;
+}
+
+.lp-badge--soon {
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  background: rgba(167, 139, 250, 0.12);
+  color: #c4b5fd;
+}
+
+/* --- Cadres de verre (fenêtre et téléphone) -------------------------------- */
+.lp-frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(230, 238, 248, 0.16);
+  border-radius: 16px;
+  background: rgba(12, 20, 36, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.08),
+    0 24px 40px -28px rgba(34, 211, 238, 0.4);
+}
+
+/* Reflet : un voile clair en biais sur le haut du cadre. */
+.lp-frame::after,
+.lp-phone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.025) 26%, transparent 44%);
+}
+
+.lp-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--lp-line);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.lp-frame__dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.lp-frame__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(244, 114, 182, 0.7);
+}
+
+.lp-frame__dots i:nth-child(2) {
+  background: rgba(251, 191, 36, 0.7);
+}
+
+.lp-frame__dots i:nth-child(3) {
+  background: rgba(52, 211, 153, 0.7);
+}
+
+.lp-frame__title {
+  overflow: hidden;
+  color: var(--lp-muted);
+  font-family: var(--font-fira-code), ui-monospace, monospace;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lp-frame__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lp-phone {
+  position: relative;
+  width: min(100%, 300px);
+  margin: 0 auto;
+  padding: 10px;
+  border: 1px solid rgba(230, 238, 248, 0.18);
+  border-radius: 38px;
+  background: rgba(12, 20, 36, 0.78);
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.1),
+    0 24px 40px -28px rgba(167, 139, 250, 0.45);
+}
+
+.lp-phone__speaker {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  z-index: 1;
+  width: 64px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateX(-50%);
+}
+
+.lp-phone__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+
+/* --- Cartes de verre -------------------------------------------------------- */
+.lp-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .lp-cards--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .lp-cards--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lp-card {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--lp-line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(20, 30, 48, 0.72), rgba(12, 18, 30, 0.6));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.lp-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.lp-card__text {
+  margin: 14px 0 0;
+  color: var(--lp-muted);
+  line-height: 1.6;
+}
+
+.lp-card__text--quote {
+  color: var(--lp-text);
+  font-style: italic;
+}
+
+.lp-footnote {
+  max-width: 44rem;
+  margin: 32px 0 0;
+  color: var(--lp-muted);
+  font-size: 1.05rem;
+}
+
+/* --- Section 3 : étapes et ligne de progression ---------------------------- */
+.lp-steps {
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 20px;
+  padding-bottom: 72px;
+}
+
+.lp-step:last-child {
+  padding-bottom: 0;
+}
+
+/* Segment de la ligne de progression, du numéro de l'étape au suivant. */
+.lp-step::before {
+  content: '';
+  position: absolute;
+  top: 52px;
+  bottom: 8px;
+  inset-inline-start: 21px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--lp-accent), var(--lp-halo));
+  opacity: 0.7;
+  transform-origin: top;
+}
+
+.lp-step:last-child::before {
+  display: none;
+}
+
+[data-reveal='ready'] .lp-step::before {
+  transform: scaleY(0);
+  transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+}
+
+[data-reveal='ready'] .lp-step.is-visible::before {
+  transform: none;
+}
+
+.lp-step__marker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  border-radius: 999px;
+  background: #0b1626;
+  color: var(--lp-accent);
+  font-family: var(--lp-font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 0 22px -4px rgba(34, 211, 238, 0.6);
+}
+
+.lp-step__body {
+  padding-top: 6px;
+}
+
+.lp-step__text {
+  max-width: 34rem;
+  margin: 12px 0 0;
+  color: var(--lp-muted);
+  line-height: 1.6;
+}
+
+.lp-step__who {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 3px 10px;
+  border: 1px solid var(--lp-line);
+  border-radius: 999px;
+  color: #a5f3fc;
+  font-family: var(--font-fira-code), ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Téléphone : la capture passe sous le texte, en pleine largeur. */
+.lp-step__media {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal='ready'] .lp-step::before {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-step {
+    grid-template-columns: 44px minmax(0, 0.85fr) minmax(0, 1.25fr);
+    gap: 28px 40px;
+    align-items: start;
+    padding-bottom: 96px;
+  }
+
+  .lp-step__media {
+    grid-column: 3;
+  }
+}
+
+/* --- Section 4 : pilier capture et note réelle ------------------------------ */
+.lp-pillar__grid,
+.lp-orch__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .lp-pillar__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+  }
+
+  .lp-orch__grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    gap: 56px;
+  }
+}
+
+.lp-note {
+  padding: 22px 22px 26px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.lp-note__meta {
+  margin: 0;
+  color: var(--lp-muted);
+  font-family: var(--font-fira-code), ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+
+.lp-note__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-note__chips li {
+  padding: 2px 9px;
+  border: 1px solid var(--lp-line);
+  border-radius: 6px;
+  color: var(--lp-muted);
+  font-family: var(--font-fira-code), ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.lp-note__chips li:first-child {
+  border-color: rgba(34, 211, 238, 0.45);
+  color: #a5f3fc;
+}
+
+.lp-note__title {
+  margin: 16px 0 0;
+  font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lp-note__heading {
+  margin: 20px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--lp-line);
+  color: var(--lp-muted);
+  font-family: var(--font-fira-code), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lp-note__keys,
+.lp-note__ideas {
+  margin: 12px 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.lp-note__keys li {
+  margin: 6px 0;
+  list-style: disc;
+}
+
+.lp-note__ideas li {
+  margin: 10px 0;
+  list-style: decimal;
+}
+
+.lp-note__ideas strong {
+  display: block;
+  font-weight: 700;
+}
+
+.lp-note__link {
+  display: block;
+  margin-top: 4px;
+  color: #a5f3fc;
+  font-size: 0.92rem;
+}
+
+/* --- Section 5 : cartes d'agents -------------------------------------------- */
+.lp-agent .lp-card__head {
+  justify-content: flex-start;
+}
+
+.lp-agent .lp-badge {
+  margin-inline-start: auto;
+}
+
+.lp-agent__avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #f472b6;
+  border-radius: 999px;
+  color: #f9a8d4;
+  font-family: var(--lp-font-display);
+  font-weight: 800;
+  box-shadow: 0 0 18px -4px rgba(244, 114, 182, 0.7);
+}
+
+.lp-agent--system .lp-agent__avatar {
+  border-color: var(--lp-accent);
+  color: #a5f3fc;
+  box-shadow: 0 0 18px -4px rgba(34, 211, 238, 0.8);
+}
+
+.lp-agent--connector {
+  border-style: dashed;
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+.lp-agent--connector .lp-agent__avatar {
+  border-color: var(--lp-halo);
+  border-style: dashed;
+  color: #c4b5fd;
+  box-shadow: none;
+}
+
+.lp-agent__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lp-agent__kind {
+  color: var(--lp-muted);
+  font-family: var(--font-fira-code), ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+
+/* --- Section 6 : frise sur grille en perspective (CSS seul) ----------------- */
+.lp-orch__phone {
+  justify-self: center;
+  width: 100%;
+}
+
+.lp-timeline {
+  position: relative;
+  isolation: isolate;
+  margin-top: 72px;
+  padding: 56px 0 72px;
+  overflow: hidden;
+  border-radius: 28px;
+  perspective: 1000px;
+}
+
+/* Sol quadrillé incliné qui file vers l'horizon, estompé sur les bords. */
+.lp-timeline__floor {
+  position: absolute;
+  inset: auto -30% -6% -30%;
+  z-index: -1;
+  height: 150%;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.2) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 75%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 75%, #000 25%, transparent 75%);
+  pointer-events: none;
+}
+
+.lp-timeline__cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.lp-timeline__col {
+  position: relative;
+  padding: 22px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 18px;
+  background: rgba(9, 16, 28, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.lp-timeline__col--soon {
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.lp-timeline__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.lp-timeline__season {
+  color: var(--lp-text);
+  font-weight: 700;
+}
+
+.lp-timeline__season::before {
+  content: '· ';
+  color: var(--lp-muted);
+}
+
+.lp-timeline__items {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-timeline__items li {
+  position: relative;
+  margin: 10px 0;
+  padding-inline-start: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Petit losange de couleur du statut. */
+.lp-timeline__items li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  inset-inline-start: 2px;
+  width: 8px;
+  height: 8px;
+  background: var(--lp-accent);
+  transform: rotate(45deg);
+}
+
+.lp-timeline__col--soon .lp-timeline__items li::before {
+  background: var(--lp-halo);
+}
+
+.lp-timeline__detail {
+  color: var(--lp-muted);
+  font-weight: 400;
+}
+
+@media (min-width: 900px) {
+  .lp-timeline {
+    padding: 72px 24px 96px;
+  }
+
+  .lp-timeline__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    /* Les colonnes se tiennent debout sur le sol : légère inclinaison vers l'arrière. */
+    transform: rotateX(8deg);
+    transform-origin: 50% 100%;
+  }
+
+  /* Ligne de temps qui relie les trois colonnes. */
+  .lp-timeline__cols::before {
+    content: '';
+    position: absolute;
+    top: -28px;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--lp-accent), var(--lp-halo) 60%, rgba(167, 139, 250, 0.2));
+  }
+
+  .lp-timeline__col::before {
+    content: '';
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--lp-accent);
+    box-shadow: 0 0 14px 2px rgba(34, 211, 238, 0.7);
+    transform: translateX(-50%);
+  }
+
+  .lp-timeline__col--soon::before {
+    background: var(--lp-halo);
+    box-shadow: 0 0 14px 2px rgba(167, 139, 250, 0.7);
+  }
+}
+
+@media (max-width: 767px) {
+  .lp-card,
+  .lp-timeline__col {
+    padding: 20px;
+  }
+
+  .lp-note {
+    padding: 18px 16px 22px;
+  }
+}
+
+/* ===========================================================================
+   Lot 3 — tarifs, liste d'attente, FAQ, appel final, pied de page, pixels
+   =========================================================================== */
+
+/* --- Section 7 : tarifs ------------------------------------------------------ */
+.lp-plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .lp-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .lp-plans {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lp-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--lp-line);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(20, 30, 48, 0.75), rgba(12, 18, 30, 0.62));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Offre mise en avant : liseré cyan et halo. */
+.lp-plan--featured {
+  border-color: rgba(34, 211, 238, 0.75);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 36px -26px rgba(34, 211, 238, 0.55);
+}
+
+.lp-plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lp-plan__price {
+  margin: 22px 0 0;
+  line-height: 1;
+}
+
+.lp-plan__amount {
+  font-family: var(--lp-font-display);
+  font-size: clamp(2.75rem, 2rem + 2vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.lp-plan__period {
+  color: var(--lp-muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.lp-plan__features {
+  flex: 1;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-plan__features li {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  line-height: 1.45;
+}
+
+.lp-plan__check {
+  flex: none;
+  margin-top: 3px;
+  color: var(--lp-accent);
+}
+
+.lp-plan__cta {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.lp-pricing__mentions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 28px 0 0;
+  padding: 0;
+  color: var(--lp-muted);
+  list-style: none;
+}
+
+.lp-pricing__mentions li {
+  position: relative;
+  padding-inline-start: 16px;
+}
+
+.lp-pricing__mentions li::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  inset-inline-start: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--lp-halo);
+}
+
+/* --- Liste d'attente --------------------------------------------------------- */
+.lp-waitlist {
+  margin-top: 56px;
+  padding: 28px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(167, 139, 250, 0.12), transparent 55%),
+    rgba(9, 14, 24, 0.7);
+  scroll-margin-top: calc(var(--lp-nav-h) + 16px);
+}
+
+.lp-waitlist__text {
+  margin: 8px 0 0;
+  color: var(--lp-muted);
+}
+
+.lp-waitlist__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .lp-waitlist__form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 200px) auto;
+    align-items: end;
+  }
+}
+
+.lp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-field__label {
+  color: var(--lp-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.lp-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(230, 238, 248, 0.22);
+  border-radius: 12px;
+  background: rgba(7, 11, 18, 0.75);
+  color: var(--lp-text);
+  font: inherit;
+}
+
+.lp-input::placeholder {
+  color: #7d8ba0;
+}
+
+.lp-input:focus-visible {
+  border-color: var(--lp-accent);
+}
+
+.lp-select {
+  appearance: none;
+  padding-inline-end: 36px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--lp-muted) 50%),
+    linear-gradient(135deg, var(--lp-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 14px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.lp-select option {
+  background: #0c1424;
+  color: var(--lp-text);
+}
+
+.lp-waitlist__submit[disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.lp-waitlist__message {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  font-weight: 600;
+}
+
+.lp-waitlist__message--ok {
+  color: #67e8f9;
+}
+
+.lp-waitlist__message--error {
+  color: #fda4af;
+}
+
+/* --- Section 8 : FAQ --------------------------------------------------------- */
+.lp-faq__list {
+  margin-top: 48px;
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp-faq__item {
+  border-bottom: 1px solid var(--lp-line);
+}
+
+.lp-faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 4px;
+  font-family: var(--lp-font-display);
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.lp-faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq__chevron {
+  flex: none;
+  color: var(--lp-accent);
+  transition: transform 0.25s ease;
+}
+
+.lp-faq__item[open] .lp-faq__chevron {
+  transform: rotate(180deg);
+}
+
+.lp-faq__answer {
+  max-width: 48rem;
+  margin: 0;
+  padding: 0 4px 24px;
+  color: var(--lp-muted);
+  line-height: 1.65;
+}
+
+/* --- Section 9 : appel final ------------------------------------------------- */
+.lp-final {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(120px, 20vh, 220px) 0;
+  border-top: 1px solid var(--lp-line);
+  text-align: center;
+}
+
+.lp-final__discs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Disques de verre flous : dégradés cyan, violet, rose, fondus en mode « screen ». */
+.lp-final__disc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 999px;
+  opacity: 0.55;
+  animation: lp-float 14s ease-in-out infinite alternate;
+}
+
+.lp-final__disc--cyan {
+  width: min(52vw, 520px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.7) 0%, rgba(34, 211, 238, 0.3) 30%, rgba(34, 211, 238, 0.08) 52%, transparent 70%);
+  transform: translate(-85%, -55%);
+}
+
+.lp-final__disc--violet {
+  width: min(46vw, 460px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.7) 0%, rgba(167, 139, 250, 0.3) 30%, rgba(167, 139, 250, 0.08) 52%, transparent 70%);
+  transform: translate(-15%, -45%);
+  animation-delay: -5s;
+}
+
+.lp-final__disc--rose {
+  width: min(28vw, 280px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.55) 0%, rgba(244, 114, 182, 0.2) 32%, transparent 70%);
+  transform: translate(-40%, 10%);
+  opacity: 0.35;
+  animation-delay: -9s;
+}
+
+@keyframes lp-float {
+  to {
+    translate: 0 -18px;
+  }
+}
+
+.lp-final__inner {
+  position: relative;
+}
+
+.lp-final__word {
+  margin: 0;
+  font-size: clamp(3rem, 1rem + 9vw, 9rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  text-shadow: 0 6px 40px rgba(7, 11, 18, 0.6);
+}
+
+.lp-final__text {
+  max-width: 36rem;
+  margin: 28px auto 0;
+  color: var(--lp-text);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.55;
+}
+
+.lp-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 28px;
+  margin-top: 36px;
+}
+
+.lp-final__secondary {
+  color: var(--lp-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(34, 211, 238, 0.6);
+  text-underline-offset: 5px;
+  border-radius: 6px;
+}
+
+.lp-final__secondary:hover {
+  text-decoration-color: var(--lp-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-final__disc {
+    animation: none;
+  }
+
+  [data-theme='brain'] .lp-btn,
+  .lp-faq__chevron,
+  .lp-nav__link {
+    transition: none;
+  }
+
+  .lp-btn--primary:hover {
+    transform: none;
+  }
+}
+
+/* --- Pied de page ------------------------------------------------------------ */
+.lp-footer {
+  padding: 40px 0 48px;
+  border-top: 1px solid var(--lp-line);
+  color: var(--lp-muted);
+}
+
+.lp-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.lp-footer__tagline {
+  margin: 0;
+  color: var(--lp-text);
+  font-weight: 600;
+}
+
+.lp-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-footer__link {
+  color: var(--lp-muted);
+  font-size: 0.98rem;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.lp-footer__link:hover {
+  color: var(--lp-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lp-footer__button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+/* --- Bandeau de consentement et barre collante du téléphone ------------------ */
+.lp-consent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--lp-line);
+  border-radius: 18px;
+  background: rgba(9, 14, 24, 0.88);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.9);
+}
+
+.lp-consent__text {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.lp-consent__more {
+  color: #a5f3fc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lp-consent__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.lp-sticky {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  [data-theme='brain'] {
+    --lp-sticky-h: 68px;
+    padding-bottom: calc(var(--lp-sticky-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .lp-sticky {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 55;
+    display: flex;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--lp-line);
+    background: rgba(7, 11, 18, 0.9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .lp-sticky .lp-btn {
+    flex: 1;
+  }
+
+  /* Le bandeau s'empile au-dessus de la barre, sans la recouvrir. */
+  .lp-consent {
+    bottom: calc(var(--lp-sticky-h) + env(safe-area-inset-bottom, 0px) + 8px);
+  }
+
+  .lp-consent__actions {
+    width: 100%;
+  }
+
+  .lp-consent__actions .lp-btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .lp-plan,
+  .lp-waitlist {
+    padding: 20px;
+  }
+}
+
+/* ===========================================================================
+   Lot 4 — langues : sélecteur, sens de lecture (RTL), typographie arabe
+   =========================================================================== */
+
+.lp-nav__end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lp-nav__lang {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .lp-nav__lang {
+    display: block;
+  }
+}
+
+.lp-lang {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--lp-line);
+  border-radius: 999px;
+  list-style: none;
+}
+
+.lp-lang__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--lp-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.lp-lang__link:hover {
+  color: var(--lp-text);
+}
+
+.lp-lang__link[aria-current='page'] {
+  background: rgba(34, 211, 238, 0.14);
+  color: #a5f3fc;
+}
+
+/* Dans le menu mobile : le sélecteur prend sa ligne, avant l'appel principal. */
+.lp-nav__menu .lp-lang {
+  margin: 6px 8px 4px;
+}
+
+.lp-nav__menu .lp-lang__link {
+  min-width: 48px;
+  min-height: 40px;
+  font-size: 0.95rem;
+}
+
+/* --- Sens de lecture de droite à gauche --------------------------------------- */
+[dir='rtl'] .lp-hero__title-accent {
+  background-image: linear-gradient(265deg, var(--lp-accent) 10%, var(--lp-halo) 85%);
+}
+
+[dir='rtl'] .lp-manifesto__line--accent {
+  background-image: linear-gradient(265deg, var(--lp-accent) 0%, var(--lp-halo) 75%);
+}
+
+@media (min-width: 900px) {
+  [dir='rtl'] .lp-timeline__cols::before {
+    background: linear-gradient(270deg, var(--lp-accent), var(--lp-halo) 60%, rgba(167, 139, 250, 0.2));
+  }
+}
+
+[dir='rtl'] .lp-select {
+  background-position:
+    14px 50%,
+    20px 50%;
+}
+
+/* Adresse e-mail : toujours de gauche à droite, même dans une page en arabe. */
+[dir='rtl'] .lp-input[type='email'] {
+  direction: ltr;
+  text-align: right;
+}
+
+[dir='rtl'] .lp-input[type='email']::placeholder {
+  text-align: right;
+}
+
+/* --- Typographie arabe : Readex Pro (chargée sur /ar), sans interlettrage, interlignes plus aérés --- */
+[data-theme='brain'][data-lang='ar'] {
+  --lp-font-display: var(--font-readex), var(--font-amiri), 'Segoe UI', Tahoma, sans-serif;
+  --lp-font-body: var(--font-readex), var(--font-amiri), 'Segoe UI', Tahoma, sans-serif;
+  line-height: 1.75;
+}
+
+/* L'interlettrage casse la liaison des lettres arabes : on le neutralise partout. */
+[data-lang='ar'] h1,
+[data-lang='ar'] h2,
+[data-lang='ar'] h3,
+[data-lang='ar'] h4,
+[data-lang='ar'] .lp-eyebrow,
+[data-lang='ar'] .lp-hero__eyebrow,
+[data-lang='ar'] .lp-badge,
+[data-lang='ar'] .lp-plan__amount,
+[data-lang='ar'] .lp-note__heading,
+[data-lang='ar'] .lp-nav__brand {
+  letter-spacing: normal;
+}
+
+[data-lang='ar'] .lp-hero__title,
+[data-lang='ar'] .lp-manifesto__title,
+[data-lang='ar'] .lp-final__word {
+  line-height: 1.3;
+}
+
+[data-lang='ar'] .lp-h2,
+[data-lang='ar'] .lp-h3,
+[data-lang='ar'] .lp-note__title,
+[data-lang='ar'] .lp-faq__question {
+  line-height: 1.45;
+}
+
+[data-lang='ar'] .lp-hero__subtitle,
+[data-lang='ar'] .lp-lead,
+[data-lang='ar'] .lp-card__text,
+[data-lang='ar'] .lp-step__text,
+[data-lang='ar'] .lp-faq__answer,
+[data-lang='ar'] .lp-manifesto__text {
+  line-height: 1.85;
+}
+
+/* Les citations en italique n'existent pas en arabe : texte droit. */
+[data-lang='ar'] .lp-card__text--quote,
+[data-lang='ar'] .lp-step__who {
+  font-style: normal;
+}
+
+/* ===========================================================================
+   Lot 5 — premier rendu : les sections sous la ligne de flottaison ne sont ni mises en page
+   ni peintes avant d'approcher de l'écran. contain-intrinsic-size : hauteur estimée, puis
+   mémorisée (« auto ») une fois la section rendue. Les ancres et l'IntersectionObserver
+   des apparitions fonctionnent avec content-visibility: auto.
+   =========================================================================== */
+.lp-manifesto,
+.lp-section,
+.lp-final,
+.lp-footer {
+  content-visibility: auto;
+}
+
+.lp-manifesto {
+  contain-intrinsic-size: auto 900px;
+}
+
+.lp-how {
+  contain-intrinsic-size: auto 2600px;
+}
+
+.lp-pillar {
+  contain-intrinsic-size: auto 1500px;
+}
+
+.lp-agents {
+  contain-intrinsic-size: auto 1200px;
+}
+
+.lp-orch {
+  contain-intrinsic-size: auto 2100px;
+}
+
+.lp-pricing {
+  contain-intrinsic-size: auto 1900px;
+}
+
+.lp-faq {
+  contain-intrinsic-size: auto 1500px;
+}
+
+.lp-final {
+  contain-intrinsic-size: auto 760px;
+}
+
+.lp-footer {
+  contain-intrinsic-size: auto 160px;
+}
+
+/* Pendant un saut d'ancre (clic ou adresse avec #), tout est rendu pour que la cible soit à sa vraie place :
+   sans cela, les hauteurs estimées ci-dessus font atterrir le défilement à côté. Classe posée par DocumentLang. */
+html.lp-render-all .lp-manifesto,
+html.lp-render-all .lp-section,
+html.lp-render-all .lp-final,
+html.lp-render-all .lp-footer {
+  content-visibility: visible;
+}

@@ -1,45 +1,14 @@
-import { Navbar } from '@/components/sections/navbar'
-import { HeroSection } from '@/components/sections/hero-section'
-import { ProjectsSection } from '@/components/sections/projects-section'
-import { ServicesSection } from '@/components/sections/services-section'
-import { ProcessSection } from '@/components/sections/process-section'
-import { ContactSection } from '@/components/sections/contact-section'
-import { Footer } from '@/components/sections/footer'
+import { landingFr } from '@/content/landing.fr'
+import { Landing } from '@/components/landing/landing'
+import { LANDING_FONT_CLASSES } from '@/components/landing/landing-fonts'
+import { landingMetadata, landingViewport } from '@/lib/landing-metadata'
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'GenZ Apps',
-  url: 'https://www.genz-apps.com',
-  description: 'Développeur full-stack spécialisé en applications web, PWA et agents IA sur mesure pour les entreprises, commerces et agences.',
-  areaServed: {
-    '@type': 'Country',
-    name: 'Algeria',
-  },
-  knowsAbout: ['Next.js', 'React', 'PWA', 'TypeScript', 'PostgreSQL', 'Applications métier', 'Agents IA', 'Ollama', 'Automatisation'],
-  offers: {
-    '@type': 'Offer',
-    description: 'Développement d\'applications web, PWA et agents IA sur mesure',
-    areaServed: 'Algeria',
-  },
-}
+// Page d'accueil genz-apps.com = landing Genz-brain, en français (/en et /ar pour les autres langues).
+// L'ancien portfolio GenZ Apps vit sur /services.
+
+export const metadata = landingMetadata(landingFr)
+export const viewport = landingViewport
 
 export default function Home() {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <Navbar />
-      <main>
-        <HeroSection />
-        <ProjectsSection />
-        <ServicesSection />
-        <ProcessSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </>
-  )
+  return <Landing content={landingFr} fontClassName={LANDING_FONT_CLASSES} />
 }
