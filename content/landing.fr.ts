@@ -182,7 +182,7 @@ export const landingFr: LandingContent = {
         {
           title: "Ce qui t'a échappé",
           text: "Du clic à la commission payée, l'endroit exact où ça s'arrête : commandes non validées, colis refusés, retours. Mesuré sur tes propres ventes, pour savoir quoi changer.",
-          status: 'soon',
+          status: SUITE_STATUS,
         },
       ],
     },

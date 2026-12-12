@@ -182,7 +182,7 @@ export const landingEn: LandingContent = {
         {
           title: 'What slipped away',
           text: 'From the click to the paid commission, the exact place where it stops: orders not validated, parcels refused, returns. Measured on your own sales, so you know what to change.',
-          status: 'soon',
+          status: SUITE_STATUS,
         },
       ],
     },
