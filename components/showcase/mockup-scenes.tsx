@@ -69,22 +69,22 @@ export function KodianeScene() {
   )
 }
 
-// RJ360 — bleu/orange, espace de travail media buyer : pipeline 2 agents IA + rapport
-export function RJ360Scene() {
-  const blue = '#3D6BE5'
-  const orange = '#F66809'
+// GenZ Diag — sarcelle/violet (jetons GenZ), espace de travail media buyer : pipeline 2 agents IA + rapport + chat
+export function DiagScene() {
+  const teal = '#22d3ee'
+  const violet = '#a78bfa'
   return (
-    <div className="absolute inset-0 p-5 flex gap-3" style={{ background: 'linear-gradient(135deg, #0b1226, #080c18)' }}>
+    <div className="absolute inset-0 p-5 flex gap-3" style={{ background: 'linear-gradient(135deg, #0c1424, #070b12)' }}>
       {/* Sidebar */}
       <div className="w-1/5 flex flex-col gap-2">
         <div className="flex items-center gap-1.5 mb-2">
-          <div className="w-4 h-4 rounded-md" style={{ background: blue }} />
+          <div className="w-4 h-4 rounded-md" style={{ background: teal }} />
           <div className="h-1.5 w-8 rounded-full bg-white/30" />
         </div>
         {['Clients', 'Planner', 'To-Do', 'Historique'].map((_, i) => (
           <div key={i} className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded" style={{ background: i === 0 ? blue : 'rgba(255,255,255,0.15)' }} />
-            <div className="h-1 flex-1 rounded-full" style={{ background: i === 0 ? `${blue}60` : 'rgba(255,255,255,0.08)' }} />
+            <div className="w-3 h-3 rounded" style={{ background: i === 0 ? teal : 'rgba(255,255,255,0.15)' }} />
+            <div className="h-1 flex-1 rounded-full" style={{ background: i === 0 ? `${teal}60` : 'rgba(255,255,255,0.08)' }} />
           </div>
         ))}
       </div>
@@ -95,9 +95,9 @@ export function RJ360Scene() {
         <div className="rounded-lg bg-white/5 border border-white/10 p-2.5 flex items-center gap-2">
           {[
             { label: 'Formulaire', col: 'rgba(255,255,255,0.35)' },
-            { label: 'Agent 1 · Diagnostic', col: blue },
-            { label: 'Agent 2 · Critique', col: orange },
-            { label: 'Validé', col: '#22c55e' },
+            { label: 'Agent 1 · Diagnostic', col: teal },
+            { label: 'Agent 2 · Critique', col: violet },
+            { label: 'Validé', col: '#34d399' },
           ].map((s, i, arr) => (
             <div key={s.label} className="flex items-center gap-2 min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">
@@ -114,13 +114,13 @@ export function RJ360Scene() {
           <div className="flex-1 rounded-lg bg-white/5 border border-white/10 p-3 flex flex-col gap-2 min-w-0">
             <div className="flex items-center justify-between">
               <div className="h-2 w-20 rounded-full bg-white/25" />
-              <div className="px-1.5 py-0.5 rounded text-[6px] font-bold" style={{ background: `${orange}25`, color: orange }}>CPA MAX 1 121 DA</div>
+              <div className="px-1.5 py-0.5 rounded text-[6px] font-bold" style={{ background: `${violet}25`, color: violet }}>CPA MAX</div>
             </div>
             {[
-              { w: 'w-11/12', sev: '#ef4444' },
-              { w: 'w-4/5', sev: '#f59e0b' },
-              { w: 'w-full', sev: blue },
-              { w: 'w-3/4', sev: '#22c55e' },
+              { w: 'w-11/12', sev: '#ff6b6b' },
+              { w: 'w-4/5', sev: '#ffb547' },
+              { w: 'w-full', sev: teal },
+              { w: 'w-3/4', sev: '#34d399' },
             ].map((row, i) => (
               <div key={i} className="flex items-center gap-2">
                 <span className="w-1 h-3 rounded-full shrink-0" style={{ background: row.sev }} />
@@ -128,7 +128,7 @@ export function RJ360Scene() {
               </div>
             ))}
             <div className="mt-auto grid grid-cols-3 gap-1.5">
-              {[blue, orange, '#22c55e'].map((col, i) => (
+              {[teal, violet, '#34d399'].map((col, i) => (
                 <div key={i} className="rounded p-1.5 border border-white/10" style={{ background: `${col}14` }}>
                   <div className="h-1 w-6 rounded-full bg-white/25" />
                   <div className="h-2 w-8 rounded-full mt-1" style={{ background: `${col}90` }} />
@@ -143,7 +143,7 @@ export function RJ360Scene() {
               <div className="h-1 w-16 rounded-full bg-white/30" />
               <div className="h-1 w-10 rounded-full bg-white/20" />
             </div>
-            <div className="self-end max-w-[85%] rounded-lg rounded-tr-sm p-1.5 flex flex-col gap-1" style={{ background: `${blue}50` }}>
+            <div className="self-end max-w-[85%] rounded-lg rounded-tr-sm p-1.5 flex flex-col gap-1" style={{ background: `${teal}50` }}>
               <div className="h-1 w-14 rounded-full bg-white/50" />
             </div>
             <div className="self-start max-w-[90%] rounded-lg rounded-tl-sm bg-white/10 p-1.5 flex flex-col gap-1">
@@ -151,9 +151,8 @@ export function RJ360Scene() {
               <div className="h-1 w-16 rounded-full bg-white/20" />
               <div className="h-1 w-12 rounded-full bg-white/20" />
             </div>
-            <div className="mt-auto h-5 rounded-md border border-white/15 bg-black/20 flex items-center px-1.5 justify-between">
-              <div className="h-1 w-12 rounded-full bg-white/15" />
-              <div className="w-3 h-3 rounded" style={{ background: orange }} />
+            <div className="mt-auto h-5 rounded-md border border-white/15 bg-white/5 flex items-center px-1.5">
+              <div className="h-1 w-12 rounded-full bg-white/20" />
             </div>
           </div>
         </div>

@@ -2040,3 +2040,161 @@ html.lp-render-all .lp-final,
 html.lp-render-all .lp-footer {
   content-visibility: visible;
 }
+
+/* ===========================================================================
+   Phase 1 — section « La suite GenZ » (trois produits) et pages produit (/connect, /diag)
+   =========================================================================== */
+.lp-product {
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-product__tagline {
+  margin: 0;
+  color: var(--lp-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lp-product__name {
+  margin-top: 12px;
+}
+
+.lp-product__points {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lp-text);
+  line-height: 1.55;
+}
+
+.lp-product__points li {
+  position: relative;
+  padding-inline-start: 18px;
+  margin-top: 6px;
+}
+
+.lp-product__points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lp-accent);
+  box-shadow: 0 0 8px 1px rgba(34, 211, 238, 0.5);
+}
+
+.lp-product--connect .lp-product__points li::before,
+.lp-product--diag .lp-product__points li::before {
+  background: var(--lp-halo);
+  box-shadow: 0 0 8px 1px rgba(167, 139, 250, 0.5);
+}
+
+.lp-product__cta {
+  align-self: flex-start;
+  margin-top: 22px;
+}
+
+/* Page produit : hero sans scène 3D, texte sur toute la largeur utile, puis sections en verre. */
+.lp-hero--product {
+  min-height: 0;
+  padding-bottom: 32px;
+}
+
+.lp-hero--product .lp-hero__copy {
+  max-width: 46rem;
+}
+
+.lp-state {
+  display: grid;
+  gap: 16px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .lp-state {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lp-state__col {
+  padding: 24px;
+  border: 1px solid var(--lp-line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(20, 30, 48, 0.72), rgba(12, 18, 30, 0.6));
+}
+
+.lp-state__items {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.55;
+}
+
+.lp-state__items li + li {
+  margin-top: 8px;
+}
+
+.lp-state__detail {
+  color: var(--lp-muted);
+}
+
+.lp-product-steps {
+  display: grid;
+  gap: 16px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+@media (min-width: 900px) {
+  .lp-product-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lp-product-steps li {
+  counter-increment: etape;
+  padding: 24px;
+  border: 1px solid var(--lp-line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(20, 30, 48, 0.72), rgba(12, 18, 30, 0.6));
+}
+
+.lp-product-steps li::before {
+  content: counter(etape);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--lp-accent);
+  font-weight: 800;
+}
+
+.lp-product-steps .lp-step__who {
+  display: block;
+  margin-top: 10px;
+}
+
+.lp-product-waitlist {
+  max-width: 40rem;
+  margin: 56px auto 0;
+}
+
+/* Page produit sans scene 3D : sur telephone et tablette, le texte vient juste sous la navigation. */
+@media (max-width: 1023px) {
+  .lp-hero--product {
+    padding-top: calc(var(--lp-nav-h) + 40px);
+  }
+}

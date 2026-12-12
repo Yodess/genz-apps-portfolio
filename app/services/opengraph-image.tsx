@@ -77,7 +77,7 @@ export default async function Image() {
 
         {/* Projets */}
         <div style={{ display: 'flex', gap: 14, marginTop: 44 }}>
-          {['RJ360', 'ArtisanaDZ', 'Kodiane', 'Makine'].map((p) => (
+          {['GenZ Diag', 'ArtisanaDZ', 'Kodiane', 'Makine'].map((p) => (
             <div
               key={p}
               style={{

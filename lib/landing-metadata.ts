@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import type { LandingContent } from '@/content/landing.types'
+import type { ProductPageContent } from '@/content/product.types'
 
 export const SITE_URL = 'https://www.genz-apps.com'
 
@@ -42,6 +43,19 @@ export function landingMetadata(content: LandingContent): Metadata {
       canonical: url,
       languages: LANDING_ALTERNATES,
     },
+  }
+}
+
+// Métadonnées d'une page produit (/connect, /diag) : une seule langue, canonique, Open Graph, Twitter.
+export function productMetadata(content: ProductPageContent): Metadata {
+  const url = absolute(content.path)
+  const { title, description, siteName } = content.meta
+  return {
+    title: { absolute: title },
+    description,
+    openGraph: { title, description, url, siteName, type: 'website', locale: content.meta.locale },
+    twitter: { card: 'summary_large_image', title, description },
+    alternates: { canonical: url },
   }
 }
 

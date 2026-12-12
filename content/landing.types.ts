@@ -53,8 +53,22 @@ export type LandingProfile = {
   text: string
 }
 
-// Valeurs d'offre attendues par /api/waitlist de Genz-brain.
-export type LandingPlanId = 'decouverte' | 'starter' | 'pro' | 'incubateur'
+// Les trois produits de la suite GenZ (section « Produits » de l'accueil et pages /connect, /diag).
+export type LandingProductKey = 'brain' | 'connect' | 'diag'
+
+export type LandingProductCard = {
+  key: LandingProductKey
+  name: string
+  tagline: string
+  status: LandingStatus
+  text: string
+  points: string[]
+  cta: LandingLink
+}
+
+// Valeurs d'offre envoyées à /api/waitlist de Genz-brain (stockées telles quelles) : offres Genz-brain, puis les deux
+// autres produits de la suite pour leurs pages /connect et /diag.
+export type LandingPlanId = 'decouverte' | 'starter' | 'pro' | 'incubateur' | 'connect' | 'diag'
 
 export type LandingPlan = {
   id: LandingPlanId
@@ -166,6 +180,14 @@ export type LandingContent = {
     timeline: LandingTimelineColumn[]
     profilesLabel: string
     profiles: LandingProfile[]
+  }
+  suite: {
+    id: string
+    eyebrow: string
+    title: string
+    intro: string
+    productsLabel: string
+    products: LandingProductCard[]
   }
   pricing: {
     id: string

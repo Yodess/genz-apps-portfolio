@@ -8,6 +8,7 @@ import { HowItWorks } from './how-it-works'
 import { PillarCapture } from './pillar-capture'
 import { PillarAgents } from './pillar-agents'
 import { ForOrchestrators } from './for-orchestrators'
+import { Suite } from './suite'
 import { Pricing } from './pricing'
 import { Faq } from './faq'
 import { FinalCta } from './final-cta'
@@ -65,6 +66,7 @@ export function Landing({ content, fontClassName }: LandingProps) {
         <PillarCapture content={content.pillarCapture} badges={content.badges} />
         <PillarAgents content={content.pillarAgents} badges={content.badges} />
         <ForOrchestrators content={content.forOrchestrators} badges={content.badges} />
+        <Suite content={content.suite} badges={content.badges} />
         <Pricing content={content.pricing} waitlist={content.waitlist} badges={content.badges} lang={content.lang} />
         <Faq content={content.faq} />
         <FinalCta content={content.finalCta} />

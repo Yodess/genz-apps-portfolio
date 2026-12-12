@@ -100,7 +100,7 @@ export function HeroSection() {
               className="group inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/10 text-sm text-accent hover:bg-accent/15 transition-colors text-left"
             >
               <Sparkles className="w-4 h-4 shrink-0" />
-              <span>Nouveau : RJ360, une plateforme de diagnostic pilotée par deux agents IA</span>
+              <span>Nouveau : GenZ Diag, un diagnostic media buying mené par deux agents IA</span>
               <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>

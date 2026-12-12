@@ -4,10 +4,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, ExternalLink, Check } from 'lucide-react'
 import { BrowserMockup } from '@/components/showcase/BrowserMockup'
-import { ArtisanaScene, KodianeScene, MakineScene, RJ360Scene } from '@/components/showcase/mockup-scenes'
+import { ArtisanaScene, KodianeScene, MakineScene, DiagScene } from '@/components/showcase/mockup-scenes'
 import { useScrollReveal } from '@/components/showcase/useScrollReveal'
 
-type Scene = 'artisanadz' | 'kodiane' | 'makine' | 'rj360'
+type Scene = 'artisanadz' | 'kodiane' | 'makine' | 'diag'
 
 interface Project {
   title: string
@@ -28,24 +28,24 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'RJ360 Diagnostics',
-    tagline: 'Plateforme IA de diagnostic media buying',
-    status: 'live',
-    kind: 'client',
-    url: 'rj360.srv1548620.hstgr.cloud',
-    accent: '#3D6BE5',
-    scene: 'rj360',
-    description: "Outil métier conçu pour l'agence RJ360 : le prospect remplit un formulaire de diagnostic, deux agents IA produisent un diagnostic puis une contre-analyse, et le media buyer relit, affine et valide avant de construire la stratégie.",
-    problem: "Chaque diagnostic client mobilisait des heures de travail humain avant le premier rendez-vous, sans centralisation des données, des rapports ni du suivi commercial.",
-    solution: "Un pipeline à deux agents IA (diagnostic, puis critique adversariale) avec économie unitaire calculée en code (marge, taux de livraison, CPA max admissible), un espace de travail par client avec un chat qui édite le rapport, un planner et un suivi des tâches.",
+    title: 'GenZ Diag',
+    tagline: 'Diagnostic media buying par deux agents IA, relu par un humain',
+    status: 'development',
+    kind: 'produit',
+    url: 'diag.genz-apps.com',
+    accent: '#22d3ee',
+    scene: 'diag',
+    description: "Produit de la suite GenZ : le prospect remplit un questionnaire de diagnostic, deux agents IA produisent un diagnostic puis une contre-analyse, et un media buyer relit, affine et valide avant de construire la stratégie.",
+    problem: "Un e-commerçant en paiement à la livraison dépense en publicité avant de savoir si sa marge, son taux de confirmation et son taux de livraison le permettent. Le diagnostic humain prend des heures et ne se capitalise pas.",
+    solution: "Un pipeline à deux agents IA (diagnostic, puis critique adversariale) avec économie unitaire calculée en code (marge, taux de livraison, CPA maximal admissible), un espace de travail par client avec un chat qui édite le rapport, un planner et un suivi des tâches.",
     results: [
-      'IA 100 % auto-hébergée : 0 DA de frais d\'API (Ollama, GPU via tunnel SSH)',
-      'Formulaire de diagnostic adaptatif au niveau du client',
-      'Comptes & rôles, relance WhatsApp en un clic, export PDF brandé',
-      'Mémoire des diagnostics validés réinjectée dans les prochains',
+      'Moteur IA au choix : Groq (API) ou Ollama auto-hébergé, derrière une seule interface',
+      'Questionnaire de diagnostic adapté au niveau du client',
+      'Comptes et rôles, message WhatsApp prêt en un clic, export PDF',
+      'Mémoire des diagnostics validés réinjectée dans les suivants',
     ],
-    technologies: ['Next.js 14', 'PostgreSQL', 'Ollama · Qwen 2.5', 'Agents IA', 'Docker + Traefik', 'VPS'],
-    ctaLabel: 'Voir la plateforme',
+    technologies: ['Next.js 14', 'PostgreSQL', 'Groq · gpt-oss-120b ou Ollama', 'Agents IA', 'Docker + Traefik', 'VPS'],
+    ctaLabel: 'Découvrir GenZ Diag',
   },
   {
     title: 'ArtisanaDZ',
@@ -109,7 +109,7 @@ const projects: Project[] = [
 function getScene(scene: Scene) {
   if (scene === 'artisanadz') return <ArtisanaScene />
   if (scene === 'kodiane') return <KodianeScene />
-  if (scene === 'rj360') return <RJ360Scene />
+  if (scene === 'diag') return <DiagScene />
   return <MakineScene />
 }
 
@@ -200,7 +200,7 @@ export function ProjectsSection() {
             Des applications livrées, pas des maquettes
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Chaque projet ci-dessous est en production : produits GenZ Apps et plateformes conçues pour des clients. Découvrez ce qu&apos;on peut construire pour votre activité.
+            Produits GenZ Apps en production ou en développement, et plateformes conçues pour des clients. Découvrez ce qu&apos;on peut construire pour votre activité.
           </p>
         </div>
 

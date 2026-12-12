@@ -32,6 +32,7 @@ export const landingEn: LandingContent = {
     links: [
       { label: 'How it works', href: '#comment' },
       { label: 'Who it is for', href: '#pour-qui' },
+      { label: 'Products', href: '#produits' },
       { label: 'Pricing', href: '#tarifs' },
       { label: 'Blog', href: '/blog' },
     ],
@@ -223,6 +224,43 @@ export const landingEn: LandingContent = {
       {
         title: 'Creators and freelancers',
         text: 'Your dictated ideas, your reading, your own recordings: everything ends up in one place, exportable, and your agents turn it into drafts, questions, reviews.',
+      },
+    ],
+  },
+  suite: {
+    id: 'produits',
+    eyebrow: 'The GenZ suite',
+    title: 'Three products, one house.',
+    intro:
+      'Genz-brain keeps what you learn and puts your agents to work on it. GenZ Connect gets your products recommended by promoters and works out their commissions. GenZ Diag diagnoses an e-commerce business before it spends on ads. Each stands on its own; the bridges between them are on their way.',
+    productsLabel: 'Products of the suite',
+    products: [
+      {
+        key: 'brain',
+        name: 'Genz-brain',
+        tagline: 'Second brain',
+        status: 'available',
+        text: 'Videos, documents, ideas: factual notes linked to your projects, and agents working on them. One brain per project, one brain per client.',
+        points: ['Capture and notes', 'Projects and agents', 'Public forms and pages'],
+        cta: { label: 'Open my brain', href: BRAIN_LOGIN_URL },
+      },
+      {
+        key: 'connect',
+        name: 'GenZ Connect',
+        tagline: 'Affiliate marketing',
+        status: 'soon',
+        text: 'One link per promoter, clicks and sales attributed, commissions worked out and summarised. Shopify, WooCommerce, or any site through the API.',
+        points: ['Tracked links and attribution', 'Commission as a percentage or a fixed amount', 'Statements per promoter'],
+        cta: { label: 'Discover GenZ Connect (in French)', href: '/connect' },
+      },
+      {
+        key: 'diag',
+        name: 'GenZ Diag',
+        tagline: 'Media buying diagnosis',
+        status: 'soon',
+        text: 'A questionnaire, two AI agents that contradict each other, then a media buyer who reviews: the diagnosis of a cash-on-delivery e-commerce business, before the first dinar of advertising.',
+        points: ['Unit economics computed, not guessed', 'Diagnosis, then counter-analysis', 'Report reviewed by a human, as a PDF'],
+        cta: { label: 'Discover GenZ Diag (in French)', href: '/diag' },
       },
     ],
   },
