@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "apercu:suite": "node scripts/apercu-suite.mjs",
     "tokens:sync": "node ../../_Commun/genz-tokens/sync.mjs styles/genz-tokens.css"
   },
   "dependencies": {

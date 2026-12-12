@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  // Landing Genz-brain en trois langues, chacune avec ses équivalents (hreflang).
+  // Landing Genz en trois langues, chacune avec ses équivalents (hreflang).
   const landingRoutes = (['fr', 'en', 'ar'] as const).map((lang) => ({
     url: LANDING_ALTERNATES[lang],
     lastModified: new Date(),
@@ -23,17 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: { fr: LANDING_ALTERNATES.fr, en: LANDING_ALTERNATES.en, ar: LANDING_ALTERNATES.ar } },
   }))
 
-  // Pages produit de la suite (français).
-  const productRoutes = ['/connect', '/diag'].map((path) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }))
 
   return [
     ...landingRoutes,
-    ...productRoutes,
     {
       url: `${SITE_URL}/services`,
       lastModified: new Date(),

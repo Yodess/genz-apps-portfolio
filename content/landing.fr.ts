@@ -1,8 +1,11 @@
-// Textes de la landing Genz-brain (page d'accueil genz-apps.com), en français.
-// Source validée : genz brain/marketing/landing-textes.md (lot 0, 11 octobre 2026).
+// Textes de la landing Genz (page d'accueil genz-apps.com), en français.
+// Une marque, Genz, et trois outils sous un seul compte : Brain, Connect, Media.
+// Source : étude de marché de décembre 2026 (GenZ/marketing/etudes/reports). Rien d'inventé : aucun chiffre,
+// aucun prix, et « En route » pour tout ce qui n'est pas encore en ligne (voir lib/suite.ts).
 // Même forme pour l'anglais (landing.en.ts) et l'arabe (landing.ar.ts) : type LandingContent.
 
 import { BRAIN_LEGAL_URL, BRAIN_LOGIN_URL } from '@/lib/brain'
+import { SUITE_STATUS } from '@/lib/suite'
 import { LANDING_IMAGES, LANDING_LANGUAGES, type LandingContent } from './landing.types'
 
 export const landingFr: LandingContent = {
@@ -10,15 +13,15 @@ export const landingFr: LandingContent = {
   dir: 'ltr',
   path: '/',
   meta: {
-    title: "Genz-brain — Ton cerveau d'entreprise. Et celui de tes clients.",
+    title: 'Genz · Brain, Connect, Media : apprends, recommande, fais vendre',
     description:
-      'Vidéos, documents, idées : Genz-brain transcrit, écrit des notes factuelles reliées à tes projets, et tes agents travaillent dessus. Un cerveau par projet, un cerveau par client.',
-    siteName: 'Genz-brain',
+      "Un seul compte, trois outils. Brain garde ce que tu apprends. Connect compte chaque vente que tu apportes et sa commission. Media est l'atelier du media buyer.",
+    siteName: 'Genz',
     locale: 'fr_FR',
   },
   a11y: {
     skipToContent: 'Aller au contenu',
-    homeLink: "Genz-brain, retour en haut de l'accueil",
+    homeLink: "Genz, retour en haut de l'accueil",
     mainNav: 'Navigation principale',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
@@ -26,382 +29,278 @@ export const landingFr: LandingContent = {
   },
   languages: LANDING_LANGUAGES,
   nav: {
-    brand: 'Genz-brain',
+    brand: 'Genz',
     links: [
-      { label: 'Comment ça marche', href: '#comment' },
-      { label: 'Pour qui', href: '#pour-qui' },
-      { label: 'Produits', href: '#produits' },
-      { label: 'Tarifs', href: '#tarifs' },
+      { label: 'Brain', href: '#brain' },
+      { label: 'Connect', href: '#connect' },
+      { label: 'Media', href: '#media' },
+      { label: 'Commencer', href: '#commencer' },
       { label: 'Blog', href: '/blog' },
     ],
-    cta: { label: 'Ouvrir mon cerveau', href: BRAIN_LOGIN_URL },
+    cta: { label: 'Se connecter', href: BRAIN_LOGIN_URL },
   },
   hero: {
     id: 'accueil',
-    eyebrow: 'Second cerveau · agents · un cerveau par client',
-    titleLead: "Ton cerveau d'entreprise.",
-    titleAccent: 'Et celui de tes clients.',
+    eyebrow: 'Un compte · Brain · Connect · Media',
+    titleLead: 'Apprends, recommande, fais vendre.',
+    titleAccent: 'Un seul compte.',
     subtitle:
-      'Vidéos, documents, idées : Genz-brain transcrit, écrit des notes factuelles reliées à tes projets, et tes agents travaillent dessus. Un cerveau par projet, un cerveau par client.',
-    primaryCta: { label: 'Ouvrir mon cerveau · gratuit', href: BRAIN_LOGIN_URL },
-    secondaryCta: { label: 'Voir comment ça marche', href: '#comment' },
-    reassurance:
-      'Sans carte bancaire. Connexion par e-mail. Tes notes sont des fichiers Markdown, à toi.',
-    checks: [
-      'Aucune installation',
-      'Français, anglais, arabe',
-      'Tes données restent à toi',
-      'Sur PC et téléphone',
-    ],
+      "Genz réunit trois outils. Brain garde ce que tu apprends et le relie à tes projets. Connect te donne un lien à toi et compte chaque vente que tu apportes, avec sa commission. Media est l'atelier du media buyer.",
+    primaryCta: { label: 'Se connecter · gratuit', href: BRAIN_LOGIN_URL },
+    secondaryCta: { label: 'Voir les trois outils', href: '#concept' },
+    reassurance: "Sans carte bancaire, sans mot de passe : ton e-mail suffit. Aucune mise, aucun frais d'entrée.",
+    checks: ['Aucune installation', 'Un compte, plusieurs rôles', 'Tes données restent à toi', "Aucune mise d'argent"],
   },
   manifesto: {
     id: 'manifeste',
-    lineOne: 'Tout le monde veut orchestrer.',
-    lineTwo: "Personne n'a le temps d'organiser.",
+    lineOne: 'Tout le monde recommande.',
+    lineTwo: "Presque personne n'est payé pour.",
     paragraph:
-      "Tu regardes des heures de vidéos, tu lis des docs, tu promets des automatisations à tes clients. Et tout finit dans des onglets ouverts, des captures d'écran et des notes que tu ne relis jamais. Genz-brain prend ce que tu consommes et le range là où ça sert : dans tes projets.",
+      "Tu envoies un lien à un ami, tu montres un produit en story, tu conseilles une boutique. La vente se fait, et rien ne te revient, parce que personne n'a compté. Genz compte : ce que tu apprends, ce que tu fais vendre, ce qui t'est dû.",
   },
   badges: {
     available: 'Disponible',
     soon: 'En route',
   },
-  howItWorks: {
-    id: 'comment',
-    eyebrow: 'Comment ça marche',
-    title: "Tu captures. L'Analyste écrit. Tes projets et tes agents font le reste.",
-    intro:
-      'Trois temps. Le premier te prend dix secondes, le deuxième ne te prend rien, le troisième est celui qui compte.',
-    steps: [
-      {
-        title: 'Capture en un geste',
-        text: "Un lien YouTube, TikTok, Instagram ou X, un fichier audio ou vidéo, un PDF, un article, deux lignes d'idée dictées. Depuis le PC, ou en partageant depuis le téléphone.",
-        who: 'toi · 10 secondes',
-        windowTitle: 'Capture · Genz-brain',
-        image: {
-          ...LANDING_IMAGES.capture,
-          alt: 'Formulaire de capture de Genz-brain : un champ « Lien ou idée » pour coller un lien ou écrire une idée, avec un bouton de dictée, le projet à relier, une remarque facultative, le bouton Capturer et une zone pour déposer un fichier vidéo, audio, PDF ou Word.',
-        },
-      },
-      {
-        title: "L'Analyste écrit la note",
-        text: 'Les points clés : ce que dit le contenu, avec les chiffres et les noms, sans avis. Puis « Ce que tu peux faire » : des idées classées, dont celles qui servent tes projets, citées par leur nom.',
-        who: "l'agent · quelques secondes",
-        windowTitle: 'Note · Genz-brain',
-        image: {
-          ...LANDING_IMAGES.note,
-          alt: "Note écrite par Genz-brain à partir d'une conférence TED de Julian Treasure : titre « Les sept péchés et les piliers de la parole », liste des points clés, puis la rubrique « Ce que tu peux faire » avec des idées reliées au projet Genz-brain.",
-        },
-      },
-      {
-        title: 'Tu décides, tes agents suivent',
-        text: "Une idée te plaît ? Tu crées le projet et tu écris sa vision : les notes suivantes s'y relient d'elles-mêmes. Tes agents passent après l'Analyste, avec tes instructions, sur les projets que tu leur confies.",
-        who: 'toi · quand tu veux',
-        windowTitle: 'Cerveau · Genz-brain',
-        image: {
-          ...LANDING_IMAGES.brain,
-          alt: 'Vue Cerveau de Genz-brain : un graphe avec la vision au centre, le projet Genz-brain relié à ses notes, et les agents Analyste, Critique et Radar, prêts, en haut.',
-        },
-      },
-    ],
-  },
-  pillarCapture: {
-    id: 'capture',
-    eyebrow: 'Pilier 1',
-    status: 'available',
-    title: 'Pas un résumé de plus : ce que dit le contenu, puis ce que tu peux en faire.',
-    text: 'Une conférence de dix minutes devient, en quelques secondes, des points clés vérifiables et des idées classées pour tes projets. Le transcript reste replié, à portée de main. Tu ne réécoutes jamais deux fois.',
-    cards: [
-      { title: 'Vidéo et réseaux', text: 'YouTube, TikTok, Instagram, X : colle le lien', status: 'available' },
-      { title: 'Fichiers', text: 'audio, vidéo, PDF, article', status: 'available' },
-      { title: 'Dictée', text: "deux lignes d'idée depuis le téléphone", status: 'available' },
-    ],
-    note: {
-      label: "Extrait d'une note réelle écrite par Genz-brain à partir d'une conférence TED",
-      windowTitle: 'Note · Genz-brain',
-      meta: 'TED · 9:58 · note en 14 s',
-      chips: ['projet Genz-brain', 'prise de parole', 'voix'],
-      title: 'Les sept péchés et les piliers de la parole',
-      keysHeading: 'Points clés',
-      keys: [
-        "La voix humaine est l'instrument le plus puissant, capable de déclencher une guerre ou de dire « I love you », mais beaucoup de personnes ne sont pas écoutées lorsqu'elles parlent.",
-        "Le premier des sept péchés de la parole est le commérage, c'est-à-dire parler en mal d'une personne absente, ce qui finit souvent par se retourner contre le bavard.",
-        'Les quatre piliers pour parler efficacement forment le mot « HAIL » : honnêteté, authenticité, intégrité et amour.',
-      ],
-      ideasHeading: 'Ce que tu peux faire',
-      ideas: [
-        {
-          text: "Intégrer les quatre piliers HAIL comme critères d'évaluation des réponses générées par les agents IA de Genz-brain",
-          link: '→ projet Genz-brain · améliore la clarté et la confiance des interactions IA-humain',
-        },
-        {
-          text: "Ajouter une section d'exercices d'échauffement vocal dans la capture, pour préparer les utilisateurs avant d'enregistrer leurs notes audio",
-          link: '→ projet Genz-brain · augmente la qualité des transcriptions',
-        },
-      ],
-    },
-  },
-  pillarAgents: {
-    id: 'agents',
-    eyebrow: 'Pilier 2',
-    title: 'Un agent système, et les tiens.',
-    text: "L'Analyste écrit chaque note. Ensuite, tes agents passent dans l'ordre que tu choisis, chacun avec un nom, des instructions en langage naturel, un moment, une portée et une sortie. Pas de code, pas de réglage caché.",
-    cards: [
-      {
-        name: 'Analyste',
-        role: 'system',
-        kind: 'système',
-        status: 'available',
-        text: 'Lit chaque vidéo, enregistrement, document, article ou idée ; écrit les points clés, puis ce que tu peux en faire, relié à tes projets.',
-      },
-      {
-        name: 'Critique',
-        role: 'example',
-        kind: 'exemple',
-        status: 'available',
-        text: "« Dis en trois phrases ce qui manque pour que l'idée soit actionnable : un chiffre absent, une étape floue, une contradiction avec une autre note. »",
-        quote: true,
-      },
-      {
-        name: 'Bilan du matin',
-        role: 'example',
-        kind: 'exemple',
-        status: 'available',
-        text: "« Relis les notes de la semaine à la lumière de mon projet et écris ce que je devrais faire aujourd'hui, en cinq lignes, avec les notes citées. »",
-        quote: true,
-      },
-      {
-        name: 'Connecteurs',
-        role: 'connector',
-        status: 'soon',
-        text: 'Gmail, WhatsApp, Google Sheets, ton CRM : tes agents liront et écriront dans les outils de tes clients.',
-      },
-    ],
-    footnote:
-      'Tu écris tes agents en une minute, tu les lances quand tu veux, tu lis leur journal, tu les réordonnes ou tu les coupes.',
-  },
-  forOrchestrators: {
-    id: 'pour-qui',
-    eyebrow: 'Pour qui',
-    title: "Pour ceux qui vendent de l'organisation aux autres.",
-    text: "Freelances, consultants, petites agences : tu proposes un ERP, une automatisation, un tableau de bord ? Genz-brain te sert d'abord pour tes projets, puis pour chacun de tes clients, avec un cerveau par client.",
-    phone: {
-      ...LANDING_IMAGES.brainMobile,
-      alt: 'La vue Cerveau de Genz-brain sur téléphone : recherche dans les notes, bouton Capturer, et le graphe des projets, des notes et des agents.',
-    },
-    timelineLabel: 'Ce qui est disponible et ce qui arrive',
-    timeline: [
-      {
-        status: 'available',
-        items: [
-          { label: 'Capture et notes' },
-          { label: 'Projets reliés' },
-          { label: 'Agents à toi' },
-          { label: 'Formulaires et pages publiques', detail: '(réponses en note, analyse par agent)' },
-        ],
-      },
-      {
-        status: 'soon',
-        season: 'hiver 2026',
-        items: [
-          { label: 'Connecteurs', detail: '(lecture et écriture dans les outils du client)' },
-          { label: "Workflows d'agents enchaînés" },
-        ],
-      },
-      {
-        status: 'soon',
-        season: '2027',
-        items: [
-          { label: 'Landing pages de vente' },
-          { label: 'Bases de données' },
-          { label: 'Fonctions de gestion', detail: '(commandes, suivi, tableaux de bord)' },
-        ],
-      },
-    ],
-    profilesLabel: 'Profils',
-    profiles: [
-      {
-        title: 'Fondateurs',
-        text: 'Tu regardes des heures de contenu sur la vente, le produit, le financement. Ici, chaque vidéo devient des points clés vérifiables et des idées classées pour ta startup, sans que tu la réécoutes.',
-      },
-      {
-        title: 'Étudiants et autodidactes',
-        text: 'Cours, conférences, PDF : chaque contenu devient une note factuelle reliée à ce que tu apprends, dans ta langue, même si la vidéo est dans une autre.',
-      },
-      {
-        title: 'Créateurs et indépendants',
-        text: 'Tes idées dictées, ta veille, tes propres enregistrements : tout finit au même endroit, exportable, et tes agents en tirent des brouillons, des questions, des bilans.',
-      },
-    ],
-  },
   suite: {
-    id: 'produits',
-    eyebrow: 'La suite GenZ',
-    title: 'Trois produits, une même maison.',
+    id: 'concept',
+    eyebrow: 'Le concept',
+    title: 'Trois outils, un seul compte.',
     intro:
-      "Genz-brain garde ce que tu apprends et fait travailler tes agents dessus. GenZ Connect fait recommander tes produits par des promoteurs et calcule leurs commissions. GenZ Diag diagnostique une activité e-commerce avant de dépenser en publicité. Chacun tient seul ; les ponts entre eux arrivent.",
-    productsLabel: 'Les produits de la suite',
+      "Tu te connectes une fois, avec ton e-mail. Tu actives les rôles qui te ressemblent : porteur de projet, promoteur, vendeur, media buyer. Chaque rôle ouvre son outil, et tout reste dans le même compte.",
+    productsLabel: 'Les trois outils de Genz',
     products: [
       {
         key: 'brain',
-        name: 'Genz-brain',
+        name: 'Brain',
         tagline: 'Second cerveau',
         status: 'available',
-        text: "Vidéos, documents, idées : des notes factuelles reliées à tes projets, et des agents qui travaillent dessus. Un cerveau par projet, un cerveau par client.",
-        points: ['Capture et notes', 'Projets et agents', 'Formulaires et pages publiques'],
-        cta: { label: 'Ouvrir mon cerveau', href: BRAIN_LOGIN_URL },
+        text: 'Vidéos, documents, idées : des notes factuelles reliées à tes projets, et des agents qui travaillent dessus.',
+        points: ['Pour apprendre et garder', 'Capture en un geste', 'Un cerveau par projet'],
+        cta: { label: 'Voir Brain', href: '#brain' },
       },
       {
         key: 'connect',
-        name: 'GenZ Connect',
+        name: 'Connect',
         tagline: 'Affiliation',
-        status: 'soon',
-        text: "Un lien par promoteur, les clics et les ventes attribués, les commissions calculées et récapitulées. Shopify, WooCommerce, ou n'importe quel site par API.",
-        points: ['Liens traqués et attribution', 'Commission en pourcentage ou montant fixe', 'Relevés par promoteur'],
-        cta: { label: 'Découvrir GenZ Connect', href: '/connect' },
+        status: SUITE_STATUS,
+        text: 'Tu recommandes un produit avec un lien à toi. Chaque clic, chaque vente et chaque commission sont comptés, avec leur état.',
+        points: ['Pour recommander et être payé', 'Une fiche que les vendeurs trouvent', 'Des commissions suivies une par une'],
+        cta: { label: 'Voir Connect', href: '#connect' },
       },
       {
-        key: 'diag',
-        name: 'GenZ Diag',
-        tagline: 'Diagnostic media buying',
-        status: 'soon',
-        text: "Un questionnaire, deux agents IA qui se contredisent, puis un media buyer qui relit : le diagnostic d'un e-commerce en paiement à la livraison, avant le premier dinar de publicité.",
-        points: ['Économie unitaire calculée, pas devinée', 'Diagnostic puis contre-analyse', 'Rapport relu par un humain, en PDF'],
-        cta: { label: 'Découvrir GenZ Diag', href: '/diag' },
+        key: 'media',
+        name: 'Media',
+        tagline: 'Media buying',
+        status: SUITE_STATUS,
+        text: "L'atelier de celui qui fait vendre par la publicité : un dossier par client, un questionnaire, un diagnostic avant de dépenser.",
+        points: ['Pour gérer ses clients', 'Diagnostic par deux agents, relu par toi', 'Payé à la commission si tu veux'],
+        cta: { label: 'Voir Media', href: '#media' },
       },
     ],
   },
-  pricing: {
-    id: 'tarifs',
-    eyebrow: 'Tarifs',
-    title: 'Commence gratuitement. Les abonnements ouvrent bientôt.',
-    intro:
-      "L'offre Découverte est ouverte dès maintenant. Les abonnements ouvriront quand l'encaissement sera en place : laisse ton e-mail pour être prévenu et garder le tarif de lancement.",
-    soonLabel: 'Bientôt',
-    plans: [
-      {
-        id: 'decouverte',
-        name: 'Découverte',
-        price: '0',
-        status: 'available',
-        features: ['10 captures par mois', '1 projet', "7 jours d'historique des agents", 'Cerveau téléchargeable en Markdown'],
-        cta: { label: 'Ouvrir mon cerveau', href: BRAIN_LOGIN_URL },
+  modules: [
+    {
+      id: 'brain',
+      key: 'brain',
+      eyebrow: 'Brain',
+      status: 'available',
+      title: 'Ce que tu regardes et lis devient des notes reliées à tes projets.',
+      text: "Colle un lien, dépose un fichier, dicte une idée. L'Analyste écrit les points clés, sans avis, puis ce que tu peux en faire pour tes projets. Tes agents passent ensuite, avec tes instructions.",
+      cta: { label: 'Ouvrir mon cerveau', href: BRAIN_LOGIN_URL },
+      flow: {
+        label: "Le parcours d'une capture",
+        items: [
+          { label: 'Capture', detail: 'un lien, un fichier, une idée dictée', tone: 'neutral' },
+          { label: 'Note', detail: 'les points clés, vérifiables, sans avis', tone: 'neutral' },
+          { label: 'Projet', detail: 'les idées reliées à ce que tu construis', tone: 'neutral' },
+          { label: 'Agents', detail: 'ils relisent, critiquent, résument', tone: 'gain' },
+        ],
+        note: 'Tes notes sont des fichiers Markdown, à toi, téléchargeables en entier.',
       },
-      {
-        id: 'starter',
-        name: 'Starter',
-        price: '6 $',
-        period: '/ mois',
-        status: 'soon',
-        features: ['60 captures par mois (≈ 120 min)', '3 projets', 'Export Markdown'],
-        cta: { label: 'Me prévenir', href: '#liste-attente' },
+      cardsLabel: 'Ce que fait Brain',
+      cards: [
+        { title: 'Vidéo et réseaux', text: 'YouTube, TikTok, Instagram, X : tu colles le lien, la note se fait.', status: 'available' },
+        { title: 'Fichiers et dictée', text: "Audio, vidéo, PDF, article, ou deux lignes d'idée dictées depuis le téléphone.", status: 'available' },
+        { title: 'Agents à toi', text: 'Un nom, des instructions en langage naturel, un moment. Pas de code, pas de réglage caché.', status: 'available' },
+      ],
+      frame: {
+        windowTitle: 'Cerveau · Genz',
+        image: {
+          ...LANDING_IMAGES.brain,
+          alt: 'Vue Cerveau de Genz : un graphe avec la vision au centre, un projet relié à ses notes, et les agents Analyste, Critique et Radar, prêts, en haut.',
+        },
       },
-      {
-        id: 'pro',
-        name: 'Pro',
-        price: '12 $',
-        period: '/ mois',
-        status: 'soon',
-        featured: true,
-        features: ['300 captures par mois (≈ 600 min)', 'Projets et agents illimités', 'Clés personnelles facultatives', 'Priorité'],
-        cta: { label: 'Me prévenir', href: '#liste-attente' },
-      },
-      {
-        id: 'incubateur',
-        name: 'Incubateur',
-        price: '29 $',
-        period: '/ mois',
-        status: 'soon',
-        features: ['Pro + 3 membres', '5 cerveaux (un par client)', 'Agents Scénariste et Directeur', '30 min de visio par mois'],
-        cta: { label: 'Me prévenir', href: '#liste-attente' },
-      },
-    ],
-    mentions: [
-      'Annuel = 2 mois offerts',
-      'Résiliation à tout moment',
-      'Clés Groq, Supadata ou Claude personnelles toujours acceptées, elles lèvent les quotas',
-    ],
-  },
-  waitlist: {
-    id: 'liste-attente',
-    title: "Être prévenu à l'ouverture des abonnements",
-    text: 'Tarif de lancement garanti pour les inscrits.',
-    emailLabel: 'Adresse e-mail',
-    emailPlaceholder: 'toi@exemple.com',
-    planLabel: 'Offre',
-    defaultPlan: 'pro',
-    submit: 'Me prévenir',
-    success: "C'est noté. Tu seras prévenu.",
-    errorPrefix: "Impossible pour l'instant : ",
-    errors: {
-      badEmail: 'adresse e-mail invalide',
-      tooMany: 'trop de demandes, réessaie plus tard',
-      network: 'serveur injoignable',
     },
+    {
+      id: 'connect',
+      key: 'connect',
+      eyebrow: 'Connect',
+      status: SUITE_STATUS,
+      title: "Chaque vente que tu apportes est comptée. Celles qui t'échappent aussi.",
+      text: "Tu remplis ta fiche, tu choisis un programme, tu reçois un lien à toi. Ensuite rien ne reste dans le flou : chaque clic, chaque commande, chaque commission a un état, et une raison quand elle est annulée. Tu ne paies rien pour participer : tu ne peux perdre que ce que tu n'as pas encore gagné.",
+      cta: { label: 'Créer ma fiche', href: BRAIN_LOGIN_URL },
+      flow: {
+        label: "Le parcours d'une commission",
+        items: [
+          { label: 'Clic', detail: "quelqu'un ouvre ton lien", tone: 'neutral' },
+          { label: 'Commande', detail: "la vente t'est attribuée", tone: 'neutral' },
+          { label: 'En attente', detail: "le vendeur n'a pas encore validé", tone: 'neutral' },
+          { label: 'Validée', detail: "la commission t'est due", tone: 'gain' },
+          { label: 'Payée', detail: "le vendeur te l'a réglée", tone: 'gain' },
+          { label: 'Annulée', detail: 'commande refusée ou retournée, avec la raison', tone: 'loss' },
+        ],
+        note: "Ici, perdre veut dire une chose précise : une commission qui n'arrive pas au bout. Tu vois laquelle, et pourquoi.",
+      },
+      cardsLabel: 'Ce que fait Connect',
+      cards: [
+        {
+          title: "Ta fiche dans l'annuaire",
+          text: "Une accroche, tes spécialités, ta zone. Les vendeurs qui ouvrent un programme cherchent dans l'annuaire et t'invitent.",
+          status: SUITE_STATUS,
+        },
+        {
+          title: 'Le catalogue des programmes',
+          text: 'Chaque programme affiche sa commission avant que tu le rejoignes : un pourcentage ou un montant fixe par vente.',
+          status: SUITE_STATUS,
+        },
+        {
+          title: 'Ton lien, tes chiffres',
+          text: 'Clics, ventes, commissions en attente, validées, payées. Les chiffres sont ceux qui ont été mesurés, jamais une estimation.',
+          status: SUITE_STATUS,
+        },
+        {
+          title: 'Qui paie qui',
+          text: "Le vendeur te règle directement, puis marque la commission comme payée. Genz ne garde jamais ton argent : il tient le compte, visible des deux côtés.",
+          status: SUITE_STATUS,
+        },
+        {
+          title: 'Tu as un produit à vendre ?',
+          text: 'Crée ton programme, fixe la commission, branche Shopify, WooCommerce ou ton site. Tu ne dois une commission que sur une vente que tu as validée.',
+          status: SUITE_STATUS,
+        },
+        {
+          title: "Ce qui t'a échappé",
+          text: "Du clic à la commission payée, l'endroit exact où ça s'arrête : commandes non validées, colis refusés, retours. Mesuré sur tes propres ventes, pour savoir quoi changer.",
+          status: 'soon',
+        },
+      ],
+    },
+    {
+      id: 'media',
+      key: 'media',
+      eyebrow: 'Media',
+      status: SUITE_STATUS,
+      title: "L'atelier du media buyer : comprendre une boutique avant de dépenser en publicité.",
+      text: "Un dossier par client. Ton client répond à un questionnaire depuis ton lien public, deux agents IA écrivent un diagnostic et sa contre-analyse, puis tu relis, tu corriges et tu restitues. Les chiffres viennent des réponses du client, pas d'une moyenne du marché.",
+      cta: { label: 'Ouvrir mon atelier', href: BRAIN_LOGIN_URL },
+      flow: {
+        label: "Le parcours d'un dossier",
+        items: [
+          { label: 'Questionnaire', detail: 'ton client répond en ligne', tone: 'neutral' },
+          { label: 'Diagnostic', detail: "un premier agent analyse l'activité", tone: 'neutral' },
+          { label: 'Contre-analyse', detail: 'un second agent cherche les failles', tone: 'neutral' },
+          { label: 'Relecture', detail: 'tu corriges et tu valides', tone: 'neutral' },
+          { label: 'Restitution', detail: 'le rapport que tu présentes', tone: 'gain' },
+        ],
+        note: 'Tu es payé à la commission ? Tes dossiers se relient à tes programmes Connect : tu vois ce que chaque client te rapporte.',
+      },
+      cardsLabel: 'Ce que fait Media',
+      cards: [
+        { title: 'Dossiers clients', text: 'Chaque client a son dossier : ses réponses, son diagnostic, vos échanges.', status: SUITE_STATUS },
+        { title: 'Planner et tâches', text: 'Tes rendez-vous et ce qui reste à faire, client par client.', status: SUITE_STATUS },
+        { title: 'Mémoire', text: 'Les diagnostics que tu as validés restent consultables, pour ne pas repartir de zéro.', status: SUITE_STATUS },
+      ],
+    },
+  ],
+  start: {
+    id: 'commencer',
+    eyebrow: 'Commencer',
+    status: SUITE_STATUS,
+    title: 'Trois gestes, et tu es dedans.',
+    intro: 'Pas de long formulaire, pas de mot de passe à retenir.',
+    steps: [
+      {
+        title: 'Tu te connectes',
+        text: 'Ton e-mail, un lien de connexion, et ton compte est ouvert.',
+        who: 'une minute',
+      },
+      {
+        title: 'Tu choisis tes rôles',
+        text: "Porteur de projet et promoteur s'activent tout de suite. Vendeur et media buyer sont validés à la main.",
+        who: 'tu peux en ajouter plus tard',
+      },
+      {
+        title: 'Tu remplis ta fiche',
+        text: "Une accroche, tes spécialités, ta zone : c'est ce que voient les vendeurs dans l'annuaire de Connect.",
+        who: 'modifiable à tout moment',
+      },
+    ],
   },
   faq: {
     id: 'faq',
-    title: 'Confidentialité et questions',
+    title: 'Questions franches',
     privacy: [
       {
         title: 'Tes fichiers, à toi',
-        text: 'Ton cerveau est un dossier de fichiers Markdown, isolé des autres clients. Un bouton dans Paramètres le télécharge en entier (.zip), lisible dans Obsidian.',
+        text: 'Ton cerveau est un dossier de fichiers Markdown, isolé des autres comptes. Un bouton dans Paramètres le télécharge en entier (.zip), lisible dans Obsidian.',
       },
       {
         title: "Rien n'est vendu",
         text: 'Tes contenus servent à tes notes et à tes agents. Pas à entraîner un modèle, pas à des tiers.',
       },
       {
-        title: 'Ta clé si tu veux',
-        text: 'Tu peux brancher ta propre clé Claude : les analyses passent alors par ton compte, sans limite ici.',
+        title: 'Aucune mise',
+        text: "Tu ne paies jamais pour participer à un programme. Pas de pari, pas de tirage au sort, pas de palier payant : une commission est le prix d'une vente que tu as apportée.",
       },
     ],
     questions: [
       {
-        question: 'Et les vidéos YouTube, TikTok, Instagram ?',
+        question: "C'est quoi exactement, Genz ?",
         answer:
-          'Tu colles le lien, c\'est tout : le transcript est récupéré par un service spécialisé, sans télécharger la vidéo. Sans sous-titres, il est généré. Vidéo privée ou sans piste audio : dépose le fichier, la note se fait pareil.',
+          'Une seule application et un seul compte, avec trois outils. Brain pour apprendre et garder. Connect pour recommander des produits et suivre tes commissions. Media pour le travail du media buyer.',
+      },
+      {
+        question: "Je n'ai rien à vendre. Qu'est-ce que je fais sur Connect ?",
+        answer:
+          "Tu actives le rôle promoteur et tu remplis ta fiche. Quand un vendeur ouvre un programme, il te trouve dans l'annuaire et t'invite. Tu peux aussi demander à rejoindre un programme du catalogue.",
+      },
+      {
+        question: "Est-ce que je peux perdre de l'argent ?",
+        answer:
+          "Tu ne mises rien et tu ne paies rien pour participer. Ce que tu peux perdre, c'est une commission attendue : une commande refusée ou retournée l'annule, et Connect te montre laquelle et pourquoi. Si tu fais de la publicité à tes frais, ce budget reste ton risque.",
+      },
+      {
+        question: 'Qui me paie, et quand ?',
+        answer:
+          'Le vendeur. Il valide la vente, te règle directement, puis marque la commission comme payée. Genz ne détient pas ton argent : il tient le compte, que toi et le vendeur voyez tous les deux.',
+      },
+      {
+        question: 'Combien ça coûte ?',
+        answer:
+          "Se connecter, utiliser l'offre Découverte de Brain et être promoteur sur Connect ne coûte rien. Les tarifs des offres payantes seront affichés quand le paiement en ligne sera en place.",
+      },
+      {
+        question: 'Mes commissions, je les déclare comment ?',
+        answer:
+          "En Algérie, le statut d'auto-entrepreneur couvre le marketing numérique. Le traitement fiscal exact d'une commission dépend de ta situation : vois-le avec un comptable avant tes premiers encaissements.",
       },
       {
         question: 'Quelles langues ?',
         answer:
-          'Interface et notes en français, anglais ou arabe. Les contenus peuvent être dans n\'importe quelle langue, dialecte compris : la note est écrite dans la tienne.',
-      },
-      {
-        question: "Quel modèle d'IA ?",
-        answer:
-          'Un moteur ouvert et rapide pour écrire la note, Whisper pour les fichiers et la dictée. Tu peux brancher ta propre clé Claude pour des analyses illimitées à ton coût.',
-      },
-      {
-        question: 'Combien de temps prend une capture ?',
-        answer:
-          'Une idée ou un lien sous-titré : moins d\'une minute. Un fichier audio de 30 minutes : deux à trois minutes, transcription comprise.',
-      },
-      {
-        question: "Et si la note dit n'importe quoi ?",
-        answer:
-          "Les points clés sont contrôlés par le code : une conclusion ou un avis glissé parmi les faits est renvoyé à l'Analyste, puis retiré s'il insiste. Une note douteuse est marquée et se réanalyse en un clic.",
-      },
-      {
-        question: "Comment payer depuis l'Algérie ?",
-        answer:
-          "Bientôt par CIB et Edahabia (Chargily) en dinars, et par carte internationale ailleurs. En attendant, l'offre Découverte est gratuite et un virement manuel active une offre payante sur demande.",
-      },
-      {
-        question: 'Je gère des clients : chacun a son cerveau ?',
-        answer:
-          "Oui, c'est le principe de l'offre Incubateur : un cerveau par client, isolé, exportable, avec tes agents dessus.",
+          "Brain : interface et notes en français, anglais ou arabe. Connect et Media : en français pour l'instant.",
       },
     ],
   },
   finalCta: {
-    id: 'ouvre-ton-cerveau',
-    word: 'Ouvre ton cerveau.',
-    text: "Gratuit, sans carte, en deux minutes. Tes notes t'appartiennent dès la première.",
-    primary: { label: 'Ouvrir mon cerveau', href: BRAIN_LOGIN_URL },
-    secondary: { label: 'Me prévenir des abonnements', href: '#liste-attente' },
+    id: 'a-toi-de-jouer',
+    word: 'À toi de jouer.',
+    text: 'Gratuit, sans carte, sans mise. Ton e-mail suffit.',
+    primary: { label: 'Se connecter', href: BRAIN_LOGIN_URL },
+    secondary: { label: 'Revoir les trois outils', href: '#concept' },
   },
   footer: {
-    tagline: 'Genz-brain · un produit Genz-apps, Algérie',
+    tagline: 'Genz · Brain, Connect, Media · un produit Genz-apps, Algérie',
     navLabel: 'Liens du pied de page',
     links: [
       { label: 'Mentions légales et confidentialité', href: BRAIN_LEGAL_URL, external: true },
@@ -418,5 +317,5 @@ export const landingFr: LandingContent = {
     accept: 'Accepter',
     refuse: 'Refuser',
   },
-  stickyCta: { label: 'Ouvrir mon cerveau', href: BRAIN_LOGIN_URL },
+  stickyCta: { label: 'Se connecter', href: BRAIN_LOGIN_URL },
 }

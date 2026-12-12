@@ -4,12 +4,9 @@ import { LandingNav } from './landing-nav'
 import { Hero } from './hero'
 import { BrainCanvas } from './brain-canvas'
 import { Manifesto } from './manifesto'
-import { HowItWorks } from './how-it-works'
-import { PillarCapture } from './pillar-capture'
-import { PillarAgents } from './pillar-agents'
-import { ForOrchestrators } from './for-orchestrators'
 import { Suite } from './suite'
-import { Pricing } from './pricing'
+import { ModuleSection } from './module-section'
+import { Start } from './start'
 import { Faq } from './faq'
 import { FinalCta } from './final-cta'
 import { LandingFooter } from './landing-footer'
@@ -27,7 +24,7 @@ type LandingProps = {
   fontClassName: string
 }
 
-// Landing Genz-brain, identique pour les trois langues ; seul l'objet de contenu change.
+// Landing Genz (Brain, Connect, Media), identique pour les trois langues ; seul l'objet de contenu change.
 export function Landing({ content, fontClassName }: LandingProps) {
   const languageTargets = Object.fromEntries(content.languages.map((item) => [item.lang, item.href]))
   return (
@@ -62,12 +59,11 @@ export function Landing({ content, fontClassName }: LandingProps) {
           <Manifesto content={content.manifesto} />
         </div>
 
-        <HowItWorks content={content.howItWorks} />
-        <PillarCapture content={content.pillarCapture} badges={content.badges} />
-        <PillarAgents content={content.pillarAgents} badges={content.badges} />
-        <ForOrchestrators content={content.forOrchestrators} badges={content.badges} />
         <Suite content={content.suite} badges={content.badges} />
-        <Pricing content={content.pricing} waitlist={content.waitlist} badges={content.badges} lang={content.lang} />
+        {content.modules.map((module) => (
+          <ModuleSection key={module.key} content={module} badges={content.badges} />
+        ))}
+        <Start content={content.start} badges={content.badges} />
         <Faq content={content.faq} />
         <FinalCta content={content.finalCta} />
       </main>

@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     template: '%s — GenZ Apps',
   },
   description: 'GenZ Apps — Développeur full-stack spécialisé en PWA, applications métier sur mesure et agents IA auto-hébergés. Des apps livrées en production qui résolvent de vrais problèmes business.',
-  // Mots-clés orientés Genz-brain (le produit de l'accueil) ; le portfolio vit sur /services.
+  // Mots-clés orientés Genz (Brain, Connect, Media : l'accueil) ; le portfolio vit sur /services.
   keywords: [
-    'Genz-brain', 'second cerveau', 'second brain', 'prise de notes IA', 'notes YouTube', 'transcription vidéo',
+    'Genz', 'Genz Brain', 'Genz Connect', 'Genz Media', 'affiliation Algérie', 'media buying', 'second cerveau', 'second brain', 'prise de notes IA', 'notes YouTube', 'transcription vidéo',
     'agents IA', "cerveau d'entreprise", 'un cerveau par client', 'Markdown', 'Obsidian', 'Algérie',
     'GenZ Apps',
   ],

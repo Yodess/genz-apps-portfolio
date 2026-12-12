@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-// Image de partage (Open Graph) de la landing Genz-brain, 1200 × 630.
+// Image de partage (Open Graph) de la landing Genz, 1200 × 630.
 // Charte : fond #070b12, texte #e6eef8, accent cyan #22d3ee, halo violet #a78bfa, point cyan du logo.
 export const OG_SIZE = { width: 1200, height: 630 }
 
@@ -42,7 +42,7 @@ export function brainOgImage({ titleLead, titleAccent, subtitle, tagline }: Brai
               boxShadow: '0 0 28px 6px rgba(34,211,238,0.6)',
             }}
           />
-          Genz-brain
+          Genz
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 900 }}>

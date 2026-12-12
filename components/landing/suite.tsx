@@ -7,7 +7,7 @@ type SuiteProps = {
   badges: LandingContent['badges']
 }
 
-// Section « La suite GenZ » : trois produits, un badge d'état chacun, un lien vers la page du produit.
+// Rang « concept » : les trois outils de Genz, un badge d'état chacun, un lien vers leur section.
 // Même verre et mêmes cartes que le reste de la landing ; aucun chiffre, seulement ce que le code fait.
 export function Suite({ content, badges }: SuiteProps) {
   const titleId = `${content.id}-titre`

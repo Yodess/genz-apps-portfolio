@@ -2089,7 +2089,7 @@ html.lp-render-all .lp-footer {
 }
 
 .lp-product--connect .lp-product__points li::before,
-.lp-product--diag .lp-product__points li::before {
+.lp-product--media .lp-product__points li::before {
   background: var(--lp-halo);
   box-shadow: 0 0 8px 1px rgba(167, 139, 250, 0.5);
 }
@@ -2197,4 +2197,103 @@ html.lp-render-all .lp-footer {
   .lp-hero--product {
     padding-top: calc(var(--lp-nav-h) + 40px);
   }
+}
+
+/* --- Sections d'outil (Brain, Connect, Media) : promesse, parcours, cartes --- */
+.lp-module__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .lp-module__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+  }
+}
+
+.lp-module__cta {
+  margin-top: 28px;
+}
+
+.lp-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: parcours;
+}
+
+@media (min-width: 640px) {
+  .lp-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-flow {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+.lp-flow__item {
+  counter-increment: parcours;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--lp-line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(20, 30, 48, 0.72), rgba(12, 18, 30, 0.6));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.lp-flow__item::before {
+  content: counter(parcours, decimal-leading-zero);
+  color: var(--lp-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.lp-flow__label {
+  font-family: var(--lp-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lp-flow__detail {
+  color: var(--lp-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* Gain : ce qui t'est dû ou payé. Perte : ce qui n'arrive pas au bout. */
+.lp-flow__item--gain {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.12), rgba(12, 18, 30, 0.6));
+}
+
+.lp-flow__item--gain .lp-flow__label {
+  color: #67e8f9;
+}
+
+.lp-flow__item--loss {
+  border-color: rgba(244, 114, 182, 0.5);
+  border-style: dashed;
+  background: linear-gradient(180deg, rgba(244, 114, 182, 0.1), rgba(12, 18, 30, 0.6));
+}
+
+.lp-flow__item--loss .lp-flow__label {
+  color: #f9a8d4;
+}
+
+.lp-module .lp-cards {
+  margin-top: 40px;
 }

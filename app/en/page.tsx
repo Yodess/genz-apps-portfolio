@@ -3,7 +3,7 @@ import { Landing } from '@/components/landing/landing'
 import { LANDING_FONT_CLASSES } from '@/components/landing/landing-fonts'
 import { landingMetadata, landingViewport } from '@/lib/landing-metadata'
 
-// Landing Genz-brain en anglais.
+// Landing Genz en anglais.
 export const metadata = landingMetadata(landingEn)
 export const viewport = landingViewport
 
