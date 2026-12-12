@@ -5,8 +5,8 @@ import type { LandingLang } from '@/content/landing.types'
 
 export const LANG_STORAGE_KEY = 'genz.lang'
 
-// <html lang> vient du layout racine (unique) : on le corrige au montage pour la langue de la page,
-// et on le rend tel quel en quittant la page. Le conteneur de la landing porte déjà lang et dir dans le HTML prérendu.
+// <html lang> et dir viennent du layout racine de la langue (app/(fr), app/(en), app/(ar)) : le HTML servi est
+// déjà juste. On les réaffirme au montage par sécurité, et on les rend tels quels en quittant la page.
 export function DocumentLang({ lang, dir }: { lang: LandingLang; dir: 'ltr' | 'rtl' }) {
   useEffect(() => {
     const root = document.documentElement

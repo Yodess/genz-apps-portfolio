@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import type { LandingContent } from '@/content/landing.types'
+import { shareImage } from '@/lib/share-images'
 
 export const SITE_URL = 'https://www.genz-apps.com'
 
@@ -19,6 +20,7 @@ const LOCALES = { fr: 'fr_FR', en: 'en_US', ar: 'ar_AR' } as const
 export function landingMetadata(content: LandingContent): Metadata {
   const url = absolute(content.path)
   const { title, description, siteName } = content.meta
+  const images = [shareImage(content.lang)]
   return {
     title: { absolute: title },
     description,
@@ -32,11 +34,13 @@ export function landingMetadata(content: LandingContent): Metadata {
       alternateLocale: Object.entries(LOCALES)
         .filter(([lang]) => lang !== content.lang)
         .map(([, locale]) => locale),
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images,
     },
     alternates: {
       canonical: url,

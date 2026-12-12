@@ -1,19 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Orbitron, Rajdhani, Amiri, Fira_Code } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
-
-// Fonts SaaS Quest chargées GLOBALEMENT (réutilisées par toute la app + /jointheproject).
-// preload: false : elles restent chargées là où elles servent (blog, /services, /jointheproject), sans être
-// préchargées sur la landing Genz-brain, qui a ses propres polices (components/landing/landing-fonts.ts).
-const orbitron = Orbitron({ subsets: ['latin'], weight: ['500', '700', '900'], variable: '--font-orbitron', display: 'swap', preload: false })
-const rajdhani = Rajdhani({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-rajdhani', display: 'swap', preload: false })
-const amiri = Amiri({ subsets: ['arabic'], weight: ['400', '700'], variable: '--font-amiri', display: 'swap', preload: false })
-const firaCode = Fira_Code({ subsets: ['latin'], variable: '--font-fira-code', display: 'swap', preload: false })
+import { shareImage } from '@/lib/share-images'
 
 const SITE_URL = 'https://www.genz-apps.com'
 
-export const metadata: Metadata = {
+// Métadonnées par défaut du site, reprises par les trois layouts racines (une page peut les remplacer).
+export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: 'GenZ Apps | Applications Web, PWA & Agents IA sur mesure en Algérie',
@@ -35,12 +26,14 @@ export const metadata: Metadata = {
     siteName: 'GenZ Apps',
     type: 'website',
     locale: 'fr_FR',
-    // L'image OG est générée par app/opengraph-image.tsx (convention de fichier Next).
+    // L'image est servie par app/opengraph-image.tsx ; elle est déclarée ici (voir lib/share-images.ts).
+    images: [shareImage('fr')],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'GenZ Apps | Applications Web, PWA & Agents IA sur mesure en Algérie',
     description: 'Développeur full-stack spécialisé en applications métier et agents IA.',
+    images: [shareImage('fr')],
   },
   alternates: {
     canonical: SITE_URL,
@@ -57,23 +50,8 @@ export const metadata: Metadata = {
   },
 }
 
-export const viewport: Viewport = {
+export const siteViewport: Viewport = {
   themeColor: '#0f0f13',
   width: 'device-width',
   initialScale: 1,
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="fr" className={`${orbitron.variable} ${rajdhani.variable} ${amiri.variable} ${firaCode.variable}`}>
-      <body className="font-sans antialiased bg-background text-foreground">
-        {children}
-        <Analytics />
-      </body>
-    </html>
-  )
 }

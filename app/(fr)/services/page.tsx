@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { siteMetadata } from '@/lib/site-metadata'
+import { shareImage } from '@/lib/share-images'
 import { Navbar } from '@/components/sections/navbar'
 import { HeroSection } from '@/components/sections/hero-section'
 import { ProjectsSection } from '@/components/sections/projects-section'
@@ -8,11 +10,13 @@ import { ContactSection } from '@/components/sections/contact-section'
 import { Footer } from '@/components/sections/footer'
 
 // Ancien portfolio GenZ Apps (ex-page d'accueil), déplacé ici quand genz-apps.com
-// est devenu la landing Genz-brain. Titre, description et Open Graph : ceux du layout.
+// est devenu la landing Genz-brain. Titre, description et Open Graph : ceux du layout, avec l'image de /services.
 export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.genz-apps.com/services',
   },
+  openGraph: { ...siteMetadata.openGraph, images: [shareImage('services')] },
+  twitter: { ...siteMetadata.twitter, images: [shareImage('services')] },
 }
 
 const jsonLd = {

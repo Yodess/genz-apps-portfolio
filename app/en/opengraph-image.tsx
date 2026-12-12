@@ -1,7 +1,8 @@
 import { brainOgImage, OG_SIZE } from '@/lib/og-image'
+import { SHARE_IMAGE_ALT } from '@/lib/share-images'
 
 // Share image of the English landing.
-export const alt = 'Genz: learn, recommend, sell. One account.'
+export const alt = SHARE_IMAGE_ALT.en
 export const size = OG_SIZE
 export const contentType = 'image/png'
 

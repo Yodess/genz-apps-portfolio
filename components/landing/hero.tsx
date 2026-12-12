@@ -7,7 +7,7 @@ type HeroProps = {
 }
 
 // Texte du hero : moitié gauche sur ordinateur. Le cerveau 3D est rendu par la scène
-// collée derrière (voir BrainCanvas dans app/page.tsx), à droite sur ordinateur.
+// collée derrière (voir BrainCanvas dans app/(fr)/page.tsx), à droite sur ordinateur.
 export function Hero({ content }: HeroProps) {
   return (
     <section id={content.id} className="lp-hero" aria-labelledby={`${content.id}-titre`}>

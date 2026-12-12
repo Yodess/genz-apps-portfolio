@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
+import { SHARE_IMAGE_ALT } from '@/lib/share-images'
 
-export const alt = 'GenZ Apps — Applications Web, PWA & Agents IA sur mesure'
+export const alt = SHARE_IMAGE_ALT.services
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
