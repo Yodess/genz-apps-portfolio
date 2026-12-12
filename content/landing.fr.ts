@@ -276,6 +276,11 @@ export const landingFr: LandingContent = {
           'Le vendeur. Il valide la vente, te règle directement, puis marque la commission comme payée. Genz ne détient pas ton argent : il tient le compte, que toi et le vendeur voyez tous les deux.',
       },
       {
+        question: 'Et si le vendeur ne paie pas ?',
+        answer:
+          "Genz ne paie pas à sa place. Tu vois ce qui est validé et pas encore payé, tu peux signaler le programme, et un vendeur qui ne règle pas ses promoteurs peut être suspendu.",
+      },
+      {
         question: 'Combien ça coûte ?',
         answer:
           "Se connecter, utiliser l'offre Découverte de Brain et être promoteur sur Connect ne coûte rien. Les tarifs des offres payantes seront affichés quand le paiement en ligne sera en place.",

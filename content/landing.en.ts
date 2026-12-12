@@ -272,6 +272,11 @@ export const landingEn: LandingContent = {
           'The seller. They validate the sale, pay you directly, then mark the commission as paid. Genz does not hold your money: it keeps the count, which you and the seller both see.',
       },
       {
+        question: 'What if the seller does not pay?',
+        answer:
+          'Genz does not pay in their place. You see what is validated and not yet paid, you can report the programme, and a seller who does not pay their promoters can be suspended.',
+      },
+      {
         question: 'How much does it cost?',
         answer:
           'Signing in, using the Discovery plan of Brain and being a promoter on Connect cost nothing. Prices for paid plans will be shown when online payment is in place.',
