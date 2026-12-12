@@ -1,0 +1,67 @@
+/* GÉNÉRÉ par `npm run tokens:sync` depuis H:\Travail\_Commun\genz-tokens\tokens.css — ne pas éditer ici, modifier la source puis resynchroniser. */
+/* ============================================================================
+   GenZ — jetons de marque communs à la suite (Genz-brain, GenZ Connect, GenZ Diag, landing genz-apps.com).
+   Source unique : H:\Travail\_Commun\genz-tokens\tokens.css. Les apps en reçoivent une copie par `npm run tokens:sync`
+   (fichier marqué « généré ») : on modifie ICI, jamais la copie.
+
+   Deux jeux explicites, sombre et clair, sans sélecteur de thème : chaque app choisit lequel brancher sous ses propres
+   sélecteurs (Genz-brain bascule sombre/clair, la landing et Connect sont sombres, Diag est clair).
+   Les valeurs viennent du centre de commande Genz-brain (public/styles.css), référence de la marque depuis oct. 2026.
+   Couleurs : hex pour le CSS direct ; triplets HSL (`-hsl`) pour les piles shadcn/Tailwind 3 (`hsl(var(--x))`).
+   ============================================================================ */
+:root {
+  /* ---- Sombre « Jarvis » : bleu-noir, cyan ---- */
+  --genz-dark-bg: #070b12;            --genz-dark-bg-rgb: 7, 11, 18;
+  --genz-dark-bg-2: #0c1424;          /* surfaces relevées (cartes opaques, barres) */
+  --genz-dark-ink: #e6eef8;           /* texte principal */
+  --genz-dark-ink-2: #9db0c7;         /* texte secondaire */
+  --genz-dark-mute: #6b7f97;          /* légendes, placeholders */
+  --genz-dark-line: rgba(160, 190, 230, 0.10);
+  --genz-dark-line-2: rgba(160, 190, 230, 0.20);
+  --genz-dark-accent: #22d3ee;        --genz-dark-accent-rgb: 34, 211, 238;
+  --genz-dark-accent-hover: #67e8f9;
+  --genz-dark-on-accent: #041018;     /* texte posé sur l'accent */
+  --genz-dark-violet: #a78bfa;        /* halos, second accent, appels à l'action secondaires */
+  --genz-dark-ok: #34d399;
+  --genz-dark-warn: #ffb547;
+  --genz-dark-danger: #ff6b6b;
+  --genz-dark-hot: #ff5c7a;           /* alerte vive, badge « nouveau » */
+  --genz-dark-pink: #f472b6;
+  --genz-dark-glow-1: rgba(34, 211, 238, 0.16);   /* halos de fond */
+  --genz-dark-glow-2: rgba(124, 92, 255, 0.14);
+  --genz-dark-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+  /* ---- Clair : gris-bleu froid, sarcelle ; jamais un blanc pur qui éblouit ---- */
+  --genz-light-bg: #eef2f7;           --genz-light-bg-rgb: 238, 242, 247;   --genz-light-bg-hsl: 213 36% 95%;
+  --genz-light-bg-2: #f7f9fc;
+  --genz-light-ink: #12202f;          --genz-light-ink-hsl: 211 45% 13%;
+  --genz-light-ink-2: #4d5f73;
+  --genz-light-mute: #7a8a9c;
+  --genz-light-line: rgba(15, 35, 60, 0.10);
+  --genz-light-line-2: rgba(15, 35, 60, 0.18);
+  --genz-light-accent: #0e7490;       --genz-light-accent-rgb: 14, 116, 144;  --genz-light-accent-hsl: 193 82% 31%;
+  --genz-light-accent-hover: #0b5c73;
+  --genz-light-on-accent: #ffffff;
+  --genz-light-violet: #6d5ce7;       --genz-light-violet-hsl: 248 73% 63%;
+  --genz-light-violet-deep: #4f44b3;  --genz-light-violet-deep-hsl: 248 50% 45%;
+  --genz-light-ok: #15803d;
+  --genz-light-warn: #b8790f;
+  --genz-light-danger: #c62828;       --genz-light-danger-hsl: 0 65% 47%;
+  --genz-light-hot: #e0405c;
+  --genz-light-pink: #d13c6b;
+  --genz-light-glow-1: rgba(14, 116, 144, 0.14);
+  --genz-light-glow-2: rgba(124, 92, 255, 0.10);
+  --genz-light-shadow: 0 20px 50px rgba(18, 32, 47, 0.14);
+
+  /* ---- Polices (familles canoniques ; chaque app les charge à sa façon et préfixe ses variables next/font) ---- */
+  --genz-font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;   /* titres de la landing et des pages produit */
+  --genz-font-body: Inter, "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --genz-font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --genz-font-arabic: "Readex Pro", Amiri, "Segoe UI", Tahoma, sans-serif;
+
+  /* ---- Formes ---- */
+  --genz-radius: 12px;
+  --genz-radius-s: 8px;
+  --genz-radius-l: 16px;
+  --genz-blur: 18px;                  /* verre */
+}

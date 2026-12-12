@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "tokens:sync": "node ../../_Commun/genz-tokens/sync.mjs styles/genz-tokens.css"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
